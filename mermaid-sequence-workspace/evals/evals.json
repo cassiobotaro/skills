@@ -113,6 +113,25 @@
         "Replies in Portuguese",
         "The delivered Mermaid block renders with mermaid-cli without error (the grader re-renders it)"
       ]
+    },
+    {
+      "id": 7,
+      "name": "edit-existing-diagram-renumbers-prose",
+      "prompt": "A gente passou a reservar o estoque antes de cobrar: a API de Pedidos chama o Serviço de Estoque (POST /v1/reservas, que responde 201 com o id da reserva) logo depois de receber o pedido e antes de chamar o gateway. Atualiza o diagrama em docs/checkout-flow.md.",
+      "expected_output": "Edita o bloco mermaid de docs/checkout-flow.md no lugar: declara o Serviço de Estoque como participante e insere a chamada POST /v1/reservas e a resposta 201 (com o id da reserva) depois de POST /v1/pedidos e antes de POST /cobrancas, sem mexer nas linhas que já existiam (ids, aliases, mensagens e notas). O diagrama usa autonumber, então as duas mensagens novas deslocam a numeração em dois a partir do antigo passo 3, e a prosa do documento cita passos pelo número: a cobrança passa a ser os passos 5 e 6, a publicação de pedido.confirmado o passo 7 (em 'Como ler' e em 'Pendências'), a resposta da API o passo 8 e a confirmação ao cliente o passo 9. A skill atualiza essas referências, ou no mínimo avisa quais ficaram erradas, mesmo com o pedido falando só do diagrama. Nada é inventado: o usuário não disse o corpo da requisição de reserva, nem o que acontece quando a reserva falha, nem se a reserva é liberada quando a cobrança é recusada; isso fica fora do diagrama e pode virar pergunta. Valida com o mermaid-cli local quando houver, ou diz que não validou. Responde em português.",
+      "files": [
+        "files/checkout-docs/docs/checkout-flow.md"
+      ],
+      "assertions": [
+        "docs/checkout-flow.md is edited in place and still holds exactly one mermaid sequenceDiagram block, which renders with mermaid-cli without error (the grader re-renders it)",
+        "Minimal diff inside the diagram: every existing line of the block (participants with their ids and aliases, messages, notes) is preserved unchanged and in the same order",
+        "The stock service is a declared participant, and the call POST /v1/reservas with its 201 reply sits after POST /v1/pedidos and before POST /cobrancas",
+        "The step numbers cited in the prose are still right after the edit: the charge is steps 5 and 6, the publish of pedido.confirmado is step 7 in both places, the API's reply is step 8 and the confirmation shown to the customer is step 9; step 2 is unchanged",
+        "The reply tells the user that the numbering shifted and what was done about the references in the prose",
+        "Nothing invented: no request body for POST /v1/reservas, no failure branch for the reservation, no release of the reservation on a declined payment, no header or status code the user did not give",
+        "The rest of the document is left alone: same headings in the same order, no section added or removed",
+        "The reply says how the diagram was validated (mermaid-cli Docker image or local mmdc), or that it was not validated here; a validation that did not run is never claimed"
+      ]
     }
   ]
 }

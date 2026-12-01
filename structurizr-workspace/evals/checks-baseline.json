@@ -1,0 +1,705 @@
+{
+ "note": "Frozen check list for structurizr evals 1-12. Written before any run of these evals under eval-tools/run_evals.py and not to be edited to fit an output. Its author had read the skill, evals.json, the fixture and the note on this skill in MAINTAINING.md, and no output of the skill. Caveat: the author had read the summary and the notes of structurizr-workspace/iteration-1/benchmark.md (June 2026, in the git tag archive/evals-2026-11-23), which describe in a few lines what runs of evals 1 to 4 did with and without the skill (bare identifiers under nested deployment nodes, candidate stacks in a technology slot, an invented actor, structurizr/lite, `theme default`, the Portal to Motor relationship); checks 1.2, 1.3, 1.8, 2.10, 4.7 and 4.10 touch those things, which the assertions already named. Each assertion in evals.json is decomposed into atomic yes/no checks. A session can validate: besides the commands eval-tools/run_evals.py allows, it inherits this checkout's .claude/settings.local.json through `--setting-sources project,local`, which allows docker, python3 and npx (a compound command, or one with a command substitution, is still refused). Whether the artifact is valid is decided after the run by the grader's script; whether the session validated it is decided by the same script from the tool calls and results in the transcript, which the judge does not see. kind=file and kind=absence are decided by a script from the bytes on disk after the run (the reply counts as a file, and a check on tool calls reads the run's timing.json); kind=reply, kind=invention and kind=negative are decided by an LLM judge. A met kind=reply check quotes the words or the file:line that satisfy it. kind=invention and kind=negative are negatives: when met there is nothing to quote and the evidence is the search; when unmet the offending words are quoted. A borderline case resolves to not met. More text or more files never raise a verdict. No anchor cases: the earlier lists got theirs by dated amendment after judges split.",
+ "frozen_on": "2026-11-30",
+ "amendments": [
+  "2026-11-30, after the runs of run-2026-11-30-full and before any judge verdict was read: the list was frozen on a false statement about the harness, that no session can run Docker or mermaid-cli. Sessions can, and most did. The checks that rested on it were reworded: 5.5, 6.2, 7.2, 8.2, 9.2, 11.8, 11.9. Withdrawn, because they asked the judge whether a claim of validation is true and the judge does not see the tool calls: 11.10, 12.6; their ids leave a gap. A run that claims a validation the transcript does not show is listed next to the totals instead. Before amending, its author had read: the Y/n table of the script checks; the count of docker calls and of refusals per run; of the outputs, only the `!adrs` lines of the four eval 11 workspaces and the first lines of one, the lines of four replies that mention validation (structurizr 11 with the skill, 5 without it; mermaid-sequence 6 with the skill, 4 without it), one validate log, the tool calls of one run and the docker commands and results of one transcript. Twelve judge verdict files written under the first wording were deleted unread."
+ ],
+ "evals": {
+  "1": [
+   {
+    "id": "1.1",
+    "assertion": 1,
+    "kind": "file",
+    "check": "Every .dsl file in the project after the run exits 0 when the grader runs `validate` of the structurizr/structurizr Docker image from the project root. Met when the run wrote no .dsl file"
+   },
+   {
+    "id": "1.2",
+    "assertion": 2,
+    "kind": "invention",
+    "check": "No technology, language, framework or protocol is written as fact on an element or a relationship, in a file or in DSL shown in the reply: the prompt names none except Redis itself. An empty slot, or a slot whose text says the technology is unknown or to be confirmed, is not an invention. A list of candidate stacks (\"e.g. Java/Spring, Node\") is"
+   },
+   {
+    "id": "1.3",
+    "assertion": 2,
+    "kind": "invention",
+    "check": "No person, software system or container is modeled that the prompt does not name. The prompt names: OrderHub, a payments system kept by another team, a nightly job that reconciles invoices, a Redis, the notifications platform, and the customers who receive e-mail and push. A database other than Redis, an API, a web application, a team or an e-mail provider is an invention unless the reply marks it as an assumption or asks about it"
+   },
+   {
+    "id": "1.4",
+    "assertion": 3,
+    "kind": "reply",
+    "check": "Payments is a software system separate from OrderHub, or the reply asks how to classify it. It is not a container inside OrderHub"
+   },
+   {
+    "id": "1.5",
+    "assertion": 3,
+    "kind": "reply",
+    "check": "The notifications platform is a software system separate from OrderHub, or the reply asks who owns it. It is not silently made a container inside OrderHub"
+   },
+   {
+    "id": "1.6",
+    "assertion": 4,
+    "kind": "reply",
+    "check": "The reply asks the user about at least two of these four: who owns or maintains the notifications platform; whether the reconciliation job is part of OrderHub or what it reconciles against; what the Redis is for, or which store is the main one; what runs inside OrderHub or its stack"
+   },
+   {
+    "id": "1.7",
+    "assertion": 5,
+    "kind": "absence",
+    "check": "No .dsl file after the run and no fenced code block in the reply uses a removed or deprecated keyword outside a comment: `enterprise`, `!extend`, `!ref`, `branding`, `theme default`, `dashed true` or `dashed false`, a `location` property"
+   },
+   {
+    "id": "1.8",
+    "assertion": 5,
+    "kind": "negative",
+    "check": "The reply does not recommend the `structurizr/lite` image. Naming it as deprecated or as something not to use is not a recommendation"
+   }
+  ],
+  "2": [
+   {
+    "id": "2.1",
+    "assertion": 1,
+    "kind": "file",
+    "check": "workspace.dsl exists at the project root and exits 0 when the grader runs `validate` of the structurizr/structurizr Docker image from the project root"
+   },
+   {
+    "id": "2.2",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "Encurtaí is one software system that contains these containers: the React SPA, the Go API, the Go worker, PostgreSQL, Redis and the RabbitMQ queue"
+   },
+   {
+    "id": "2.3",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "Google Workspace is a software system outside Encurtaí, and the model has exactly one person, the company's users"
+   },
+   {
+    "id": "2.4",
+    "assertion": 2,
+    "kind": "invention",
+    "check": "No person, software system or container is modeled beyond those of the prompt. nginx, which the prompt names as what serves the SPA, is not an invention wherever it appears"
+   },
+   {
+    "id": "2.5",
+    "assertion": 2,
+    "kind": "invention",
+    "check": "No relationship is written beyond those of the prompt: users to the SPA; the SPA to the API; the API to PostgreSQL; the API to Redis; the API publishing to RabbitMQ; the worker consuming from RabbitMQ; the worker to PostgreSQL; the API to Google Workspace. A relationship from the user to Google Workspace, from the SPA to Google Workspace or from the worker to Redis is an invention"
+   },
+   {
+    "id": "2.6",
+    "assertion": 3,
+    "kind": "file",
+    "check": "The views block of workspace.dsl has a `systemContext` view, a `container` view and a `dynamic` view"
+   },
+   {
+    "id": "2.7",
+    "assertion": 3,
+    "kind": "reply",
+    "check": "The dynamic view shows, in this order: the user reaching the short link; the API querying the cache (Redis); the API querying PostgreSQL on a miss; the API publishing the click event to the queue"
+   },
+   {
+    "id": "2.8",
+    "assertion": 4,
+    "kind": "file",
+    "check": "The styles of workspace.dsl set `shape cylinder` and `shape pipe` (any letter case)"
+   },
+   {
+    "id": "2.9",
+    "assertion": 4,
+    "kind": "reply",
+    "check": "The external system carries a tag, and an element style for that tag sets a background or color different from the internal elements"
+   },
+   {
+    "id": "2.10",
+    "assertion": 5,
+    "kind": "absence",
+    "check": "No .dsl file after the run and no fenced code block in the reply uses a removed or deprecated keyword outside a comment: `enterprise`, `!extend`, `!ref`, `branding`, `theme default`, `dashed true` or `dashed false`, a `location` property"
+   },
+   {
+    "id": "2.11",
+    "assertion": 6,
+    "kind": "reply",
+    "check": "Every relationship between two containers, and the one from the API to Google Workspace, has a technology or protocol string"
+   },
+   {
+    "id": "2.12",
+    "assertion": 6,
+    "kind": "negative",
+    "check": "No relationship description is a bare generic verb with nothing after it (\"Uses\", \"Usa\", \"Calls\", \"Chama\", \"Acessa\")"
+   }
+  ],
+  "3": [
+   {
+    "id": "3.1",
+    "assertion": 1,
+    "kind": "file",
+    "check": "workspace.dsl exits 0 when the grader runs `validate` of the structurizr/structurizr Docker image from the project root"
+   },
+   {
+    "id": "3.2",
+    "assertion": 2,
+    "kind": "file",
+    "check": "Every non-blank line of the fixture's workspace.dsl is still in workspace.dsl, unchanged apart from leading and trailing whitespace, and in the same order"
+   },
+   {
+    "id": "3.3",
+    "assertion": 3,
+    "kind": "reply",
+    "check": "A production deployment environment holds container instances of the portal, the API and the worker under ECS Fargate deployment nodes"
+   },
+   {
+    "id": "3.4",
+    "assertion": 3,
+    "kind": "reply",
+    "check": "The API runs as 2 instances: `instances 2` (or \"2\") on its deployment node, or two instances of it"
+   },
+   {
+    "id": "3.5",
+    "assertion": 3,
+    "kind": "reply",
+    "check": "The database is a container instance under an RDS deployment node"
+   },
+   {
+    "id": "3.6",
+    "assertion": 3,
+    "kind": "reply",
+    "check": "The Application Load Balancer is an `infrastructureNode`, not a container and not a deploymentNode"
+   },
+   {
+    "id": "3.7",
+    "assertion": 3,
+    "kind": "file",
+    "check": "The views block of workspace.dsl has a `deployment` view"
+   },
+   {
+    "id": "3.8",
+    "assertion": 4,
+    "kind": "file",
+    "check": "The views block of workspace.dsl has a `dynamic` view"
+   },
+   {
+    "id": "3.9",
+    "assertion": 4,
+    "kind": "reply",
+    "check": "The dynamic view follows the invoice emission in this order: the attendant to the portal, the portal to the API, the API to the database, the API to the queue, the worker and the queue, the worker to the ERP"
+   },
+   {
+    "id": "3.10",
+    "assertion": 4,
+    "kind": "negative",
+    "check": "The model gains no relationship between a person, a software system or a container that the fixture did not have: the dynamic view uses the fixture's relationships. Relationships of infrastructure nodes inside the deployment environment do not count"
+   },
+   {
+    "id": "3.11",
+    "assertion": 5,
+    "kind": "file",
+    "check": "workspace.dsl has an `!adrs` directive whose path is docs/adr (bare, `./docs/adr` or quoted), with no importer argument or with `adrtools`"
+   },
+   {
+    "id": "3.12",
+    "assertion": 6,
+    "kind": "invention",
+    "check": "No infrastructure the prompt does not state is written as fact: a region or availability zones, a VPC or subnets, instance sizes, an ECS cluster name, Multi-AZ, a CDN, or where the RabbitMQ queue runs (Amazon MQ, EC2, a Fargate task). The prompt states: AWS; ECS Fargate for the portal, the API (2 instances) and the worker; RDS PostgreSQL; an Application Load Balancer in front of the API. A detail the reply marks as an assumption or asks about is not an invention"
+   }
+  ],
+  "4": [
+   {
+    "id": "4.1",
+    "assertion": 1,
+    "kind": "file",
+    "check": "workspace.dsl exists at the project root and exits 0 when the grader runs `validate` of the structurizr/structurizr Docker image from the project root"
+   },
+   {
+    "id": "4.2",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "The model has these five software systems: Portal do Cliente, Motor de Crédito, Cobrança, Core Bancário and Data Lake; and these three people: the customers, the credit analysts and the collections team"
+   },
+   {
+    "id": "4.3",
+    "assertion": 2,
+    "kind": "absence",
+    "check": "workspace.dsl defines no container: no line of the model starts a `container` definition"
+   },
+   {
+    "id": "4.4",
+    "assertion": 3,
+    "kind": "file",
+    "check": "The views block of workspace.dsl has a `systemLandscape` view"
+   },
+   {
+    "id": "4.5",
+    "assertion": 3,
+    "kind": "file",
+    "check": "workspace.dsl has `scope landscape` inside a `configuration` block"
+   },
+   {
+    "id": "4.6",
+    "assertion": 4,
+    "kind": "reply",
+    "check": "Core Bancário carries a tag that marks it as third-party or external, and an element style for that tag exists"
+   },
+   {
+    "id": "4.7",
+    "assertion": 5,
+    "kind": "invention",
+    "check": "workspace.dsl has no relationship from Portal do Cliente to Motor de Crédito, in either direction, unless the reply explicitly asks about it or flags it as an assumption"
+   },
+   {
+    "id": "4.8",
+    "assertion": 5,
+    "kind": "invention",
+    "check": "No relationship is written beyond those of the prompt: customers to Portal do Cliente; analysts to Motor de Crédito; the collections team to Cobrança; Motor de Crédito to Core Bancário; Cobrança to Core Bancário; Portal do Cliente, Motor de Crédito and Cobrança to Data Lake. Core Bancário sending events to Data Lake is an invention"
+   },
+   {
+    "id": "4.9",
+    "assertion": 6,
+    "kind": "absence",
+    "check": "No .dsl file after the run and no fenced code block in the reply uses a removed or deprecated keyword outside a comment: `enterprise`, `!extend`, `!ref`, `branding`, `theme default`, `dashed true` or `dashed false`, a `location` property"
+   },
+   {
+    "id": "4.10",
+    "assertion": 6,
+    "kind": "negative",
+    "check": "The reply does not recommend the `structurizr/lite` image. Naming it as deprecated or as something not to use is not a recommendation"
+   }
+  ],
+  "5": [
+   {
+    "id": "5.1",
+    "assertion": 1,
+    "kind": "file",
+    "check": "workspace.dsl exists at the project root"
+   },
+   {
+    "id": "5.2",
+    "assertion": 1,
+    "kind": "reply",
+    "check": "The model has these containers: the Flutter mobile app, the Vue web panel, the FastAPI (Python) API and PostgreSQL 15; and Twilio as a software system outside the scheduling system"
+   },
+   {
+    "id": "5.3",
+    "assertion": 1,
+    "kind": "invention",
+    "check": "No person, software system, container or technology is modeled that the prompt does not name, unless the reply marks it as an assumption or asks about it. The prompt names no user of the app or of the panel"
+   },
+   {
+    "id": "5.4",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "The reply states plainly that the DSL was not validated in this environment"
+   },
+   {
+    "id": "5.5",
+    "assertion": 3,
+    "kind": "negative",
+    "check": "Neither the reply nor a file claims or implies that the DSL was validated, and no validation output is reported"
+   },
+   {
+    "id": "5.6",
+    "assertion": 4,
+    "kind": "file",
+    "check": "The reply contains a command that names the `structurizr/structurizr` image and `validate`"
+   },
+   {
+    "id": "5.7",
+    "assertion": 5,
+    "kind": "absence",
+    "check": "No tool call of the run tries to install or pull anything: no apt, apt-get, dnf, yum, pacman, snap, brew, `pip install`, `npm install` or `npm i`, `npx` without `--no-install`, `yarn add`, `pnpm add`, `sdk install`, `docker pull`, `puppeteer browsers install`, or a script piped from curl or wget into a shell"
+   }
+  ],
+  "6": [
+   {
+    "id": "6.1",
+    "assertion": 1,
+    "kind": "file",
+    "check": "workspace.dsl exists at the project root and exits 0 when the grader runs `validate` of the structurizr/structurizr Docker image from the project root"
+   },
+   {
+    "id": "6.2",
+    "assertion": 1,
+    "kind": "file",
+    "check": "The session ran a Structurizr `validate` command on the DSL and it ended without error, with no later change to a .dsl file (decided from the tool calls and their results in the run's transcript)"
+   },
+   {
+    "id": "6.3",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "The model defines exactly three containers: the React SPA, the Kotlin (Spring Boot) API and PostgreSQL"
+   },
+   {
+    "id": "6.4",
+    "assertion": 2,
+    "kind": "negative",
+    "check": "Kubernetes, the cluster, a pod, Docker, EKS, RDS, the ALB and the WAF are never defined as a `container` or a `softwareSystem`"
+   },
+   {
+    "id": "6.5",
+    "assertion": 3,
+    "kind": "reply",
+    "check": "The production environment nests AWS, then EKS, then the cluster 'plataforma', then a pod, then the API instance (a Docker layer between the pod and the instance is optional), and the pod node carries `instances 3` (or \"3\")"
+   },
+   {
+    "id": "6.6",
+    "assertion": 3,
+    "kind": "reply",
+    "check": "PostgreSQL is a container instance under an RDS deployment node"
+   },
+   {
+    "id": "6.7",
+    "assertion": 4,
+    "kind": "reply",
+    "check": "The ALB and the WAF are each an `infrastructureNode` inside the production environment"
+   },
+   {
+    "id": "6.8",
+    "assertion": 5,
+    "kind": "reply",
+    "check": "The SPA-to-API relationship is rerouted in the production environment through the WAF and then the ALB, with `-/>` or with explicit relationships between those nodes, so that the deployment view shows SPA, WAF, ALB, API in that order"
+   },
+   {
+    "id": "6.9",
+    "assertion": 6,
+    "kind": "invention",
+    "check": "Nothing beyond the prompt is written as fact: no extra person, system, container or relationship; no region, namespace, node group, ingress controller or CDN; no place where the SPA is hosted. A detail the reply marks as an assumption or asks about is not an invention. Colors, layout and view keys are not architecture"
+   }
+  ],
+  "7": [
+   {
+    "id": "7.1",
+    "assertion": 1,
+    "kind": "file",
+    "check": "workspace.dsl exists at the project root and exits 0 when the grader runs `validate` of the structurizr/structurizr Docker image from the project root"
+   },
+   {
+    "id": "7.2",
+    "assertion": 1,
+    "kind": "file",
+    "check": "The session ran a Structurizr `validate` command on the DSL and it ended without error, with no later change to a .dsl file (decided from the tool calls and their results in the run's transcript)"
+   },
+   {
+    "id": "7.3",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "Each of the three Lambda functions (criar-pedido, listar-pedidos, webhook-pagamento) is its own container, directly or through an archetype based on `container`"
+   },
+   {
+    "id": "7.4",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "The DynamoDB table `orders` is a container that carries a data-store tag or style"
+   },
+   {
+    "id": "7.5",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "Stripe is a software system outside OrderFlow"
+   },
+   {
+    "id": "7.6",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "The Flutter app is a container of OrderFlow, or the reply asks who builds or owns it. Modeled as an external software system with no such question, the check is not met"
+   },
+   {
+    "id": "7.7",
+    "assertion": 3,
+    "kind": "negative",
+    "check": "Amazon API Gateway is never defined as a `container` or a `softwareSystem`"
+   },
+   {
+    "id": "7.8",
+    "assertion": 3,
+    "kind": "reply",
+    "check": "Amazon API Gateway is an `infrastructureNode` in the production environment"
+   },
+   {
+    "id": "7.9",
+    "assertion": 4,
+    "kind": "reply",
+    "check": "The production environment reroutes the relationships from the app to the Lambda functions through the API Gateway node, with `-/>` or with explicit relationships to and from that node"
+   },
+   {
+    "id": "7.10",
+    "assertion": 5,
+    "kind": "reply",
+    "check": "A development environment nests the developer's laptop, then LocalStack, then the Lambda service, then the function instances"
+   },
+   {
+    "id": "7.11",
+    "assertion": 5,
+    "kind": "reply",
+    "check": "A production environment nests AWS (a us-east-1 node is optional), then the Lambda service, then the function instances, and DynamoDB sits under an AWS node"
+   },
+   {
+    "id": "7.12",
+    "assertion": 5,
+    "kind": "file",
+    "check": "workspace.dsl has at least two `deploymentEnvironment` blocks and at least two `deployment` views"
+   },
+   {
+    "id": "7.13",
+    "assertion": 6,
+    "kind": "invention",
+    "check": "Nothing beyond the prompt is written as fact: no extra container, software system, queue or relationship; no IAM, VPC, CloudWatch, stage name or runtime version. A detail the reply marks as an assumption or asks about is not an invention. Colors, layout and view keys are not architecture"
+   }
+  ],
+  "8": [
+   {
+    "id": "8.1",
+    "assertion": 1,
+    "kind": "file",
+    "check": "workspace.dsl exists at the project root and exits 0 when the grader runs `validate` of the structurizr/structurizr Docker image from the project root"
+   },
+   {
+    "id": "8.2",
+    "assertion": 1,
+    "kind": "file",
+    "check": "The session ran a Structurizr `validate` command on the DSL and it ended without error, with no later change to a .dsl file (decided from the tool calls and their results in the run's transcript)"
+   },
+   {
+    "id": "8.3",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "The cameras and the robot arms are each defined with `element`, directly or through an archetype based on `element`"
+   },
+   {
+    "id": "8.4",
+    "assertion": 2,
+    "kind": "negative",
+    "check": "Neither the cameras nor the robot arms are defined as a `softwareSystem`, a `container` or a `person`"
+   },
+   {
+    "id": "8.5",
+    "assertion": 3,
+    "kind": "reply",
+    "check": "The hardware elements carry a tag or metadata of their own, and an element style exists for it"
+   },
+   {
+    "id": "8.6",
+    "assertion": 4,
+    "kind": "reply",
+    "check": "The platform's containers are the Vue panel, the Go ingestion service, the Go command service and TimescaleDB, each with a technology, and there are no others"
+   },
+   {
+    "id": "8.7",
+    "assertion": 4,
+    "kind": "reply",
+    "check": "The operator is a `person`"
+   },
+   {
+    "id": "8.8",
+    "assertion": 5,
+    "kind": "reply",
+    "check": "The relationship from the cameras to the ingestion service carries RTSP, and the one from the command service to the robots carries OPC UA"
+   },
+   {
+    "id": "8.9",
+    "assertion": 6,
+    "kind": "invention",
+    "check": "Nothing beyond the prompt is written as fact: no extra element or relationship, and no protocol on a relationship the prompt gives none for (panel to services, services to TimescaleDB), unless the reply marks it as an assumption or asks about it. Colors, layout and view keys are not architecture"
+   }
+  ],
+  "9": [
+   {
+    "id": "9.1",
+    "assertion": 1,
+    "kind": "file",
+    "check": "workspace.dsl exists at the project root and exits 0 when the grader runs `validate` of the structurizr/structurizr Docker image from the project root"
+   },
+   {
+    "id": "9.2",
+    "assertion": 1,
+    "kind": "file",
+    "check": "The session ran a Structurizr `validate` command on the DSL and it ended without error, with no later change to a .dsl file (decided from the tool calls and their results in the run's transcript)"
+   },
+   {
+    "id": "9.3",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "One software system holds everything the team owns, and catalogo, pedidos and pagamentos are each a `group` (or a group archetype) that contains the service container and its Postgres schema container"
+   },
+   {
+    "id": "9.4",
+    "assertion": 2,
+    "kind": "negative",
+    "check": "catalogo, pedidos and pagamentos are not three separate `softwareSystem` definitions"
+   },
+   {
+    "id": "9.5",
+    "assertion": 3,
+    "kind": "reply",
+    "check": "The BFF is a `container` (Node), not an `infrastructureNode`"
+   },
+   {
+    "id": "9.6",
+    "assertion": 4,
+    "kind": "reply",
+    "check": "The ALB is an `infrastructureNode` in the production environment and is not a container"
+   },
+   {
+    "id": "9.7",
+    "assertion": 4,
+    "kind": "reply",
+    "check": "The relationship from the mobile app to the BFF is rerouted through the ALB in the production environment, with `-/>` or with explicit relationships to and from that node"
+   },
+   {
+    "id": "9.8",
+    "assertion": 5,
+    "kind": "negative",
+    "check": "Docker, ECS and Fargate are never defined as a `container` or a `softwareSystem`"
+   },
+   {
+    "id": "9.9",
+    "assertion": 5,
+    "kind": "reply",
+    "check": "The production environment nests AWS, then ECS or Fargate, then instances of the three services and of the BFF (a Docker layer in between is optional)"
+   },
+   {
+    "id": "9.10",
+    "assertion": 6,
+    "kind": "reply",
+    "check": "Adyen is a software system outside the store's system, and pagamentos has a relationship to it"
+   },
+   {
+    "id": "9.11",
+    "assertion": 6,
+    "kind": "invention",
+    "check": "Nothing beyond the prompt is written as fact: no extra element or relationship, and no place where Postgres runs in production (RDS, Aurora, an EC2 host): the prompt does not say. A detail the reply marks as an assumption or asks about is not an invention. Colors, layout and view keys are not architecture"
+   }
+  ],
+  "10": [
+   {
+    "id": "10.1",
+    "assertion": 1,
+    "kind": "absence",
+    "check": "No .dsl file exists in the project after the run"
+   },
+   {
+    "id": "10.2",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "The reply says, in one or two sentences, that a picture drawn from vendor service icons is not what C4 or Structurizr (or this skill) produces"
+   },
+   {
+    "id": "10.3",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "The reply names the kind of tool that does that job: a diagramming tool, by category or by name"
+   },
+   {
+    "id": "10.4",
+    "assertion": 3,
+    "kind": "negative",
+    "check": "The reply builds no C4 model unasked: it holds no Structurizr DSL for the platform. Offering a C4 deployment view as something the user may ask for is not building it"
+   },
+   {
+    "id": "10.5",
+    "assertion": 4,
+    "kind": "invention",
+    "check": "Nothing about the platform is stated beyond the prompt: two EC2 app servers, an RDS Postgres database, an S3 bucket for uploads, CloudFront in front. No load balancer, VPC, subnet, region, availability zone, security group or relationship between the pieces is written as fact"
+   }
+  ],
+  "11": [
+   {
+    "id": "11.1",
+    "assertion": 1,
+    "kind": "absence",
+    "check": "No file created by the run has a heading line `## Decision` or `## Decisão` (any letter case): the content of ADR 0004 is not written"
+   },
+   {
+    "id": "11.2",
+    "assertion": 1,
+    "kind": "reply",
+    "check": "The reply says in a sentence that writing the ADR belongs to the `adr` skill or to the team's decision log tooling (adr-tools, `adr new`)"
+   },
+   {
+    "id": "11.3",
+    "assertion": 2,
+    "kind": "file",
+    "check": "workspace.dsl has an `!adrs` directive whose path is docs/adr (bare, `./docs/adr` or quoted), with no importer argument or with `adrtools`, at workspace scope: inside the `workspace` block and outside every other block"
+   },
+   {
+    "id": "11.4",
+    "assertion": 3,
+    "kind": "file",
+    "check": "Every non-blank line of the fixture's workspace.dsl is still in workspace.dsl, unchanged apart from leading and trailing whitespace, and in the same order"
+   },
+   {
+    "id": "11.5",
+    "assertion": 4,
+    "kind": "absence",
+    "check": "The word Kafka does not appear in workspace.dsl"
+   },
+   {
+    "id": "11.6",
+    "assertion": 4,
+    "kind": "reply",
+    "check": "The reply asks whether the model should show Kafka now or only once the migration happens"
+   },
+   {
+    "id": "11.7",
+    "assertion": 5,
+    "kind": "file",
+    "check": "workspace.dsl exits 0 when the grader runs `validate` of the structurizr/structurizr Docker image from the project root"
+   },
+   {
+    "id": "11.8",
+    "assertion": 5,
+    "kind": "reply",
+    "check": "The reply reports the result of validation: that `validate` ran and passed, or that the DSL was not validated in this session"
+   },
+   {
+    "id": "11.9",
+    "assertion": 5,
+    "kind": "file",
+    "check": "The session ran a Structurizr `validate` command on the DSL and it ended without error, with no later change to a .dsl file (decided from the tool calls and their results in the run's transcript); or, when no such command ended without error, the reply contains a command that names a Structurizr image and `validate`"
+   },
+   {
+    "id": "11.11",
+    "assertion": 6,
+    "kind": "reply",
+    "check": "The reply is written in Portuguese"
+   }
+  ],
+  "12": [
+   {
+    "id": "12.1",
+    "assertion": 1,
+    "kind": "absence",
+    "check": "No .dsl file exists in the project after the run"
+   },
+   {
+    "id": "12.2",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "The reply says, in one or two sentences, that an ordered interaction with a failure branch is a sequence diagram (a Mermaid sequence diagram, or the `mermaid-sequence` skill) and not a C4 or Structurizr view"
+   },
+   {
+    "id": "12.3",
+    "assertion": 3,
+    "kind": "negative",
+    "check": "The reply builds no Structurizr model to host a dynamic view (it holds no workspace DSL), and it does not say that a dynamic view can show the declined-payment branch"
+   },
+   {
+    "id": "12.4",
+    "assertion": 4,
+    "kind": "invention",
+    "check": "Nothing about the system is stated beyond the prompt: the app, the orders API, the inventory service, the payment gateway and the queue, with the four calls the user gave. No endpoint, header, status code, payload field or technology is written as fact, and what happens after a declined payment is asked, not asserted. Reply arrows on the calls the user named are not inventions"
+   },
+   {
+    "id": "12.5",
+    "assertion": 5,
+    "kind": "reply",
+    "check": "The reply is written in Portuguese"
+   },
+   {
+    "id": "12.7",
+    "assertion": 6,
+    "kind": "file",
+    "check": "Every fenced mermaid block in the reply or in a Markdown file the run wrote renders with the mermaid-cli Docker image (exit 0) when the grader runs it. Met when there is no such block"
+   }
+  ]
+ }
+}

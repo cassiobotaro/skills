@@ -113,6 +113,18 @@ They cost real runs; each one produced a healthy-looking wrong number.
 - **No project instructions load under `/tmp`.** A session in a git repository under `/tmp`
   loads neither `AGENTS.md` nor `CLAUDE.md`; under `$HOME` it does. Confirm with a codeword
   probe when a cell depends on it.
+- **An eval session inherits this checkout's `.claude/settings.local.json`.** `run_evals.py`
+  passes `--setting-sources project,local`, so the session has the permissions that file
+  allows on top of the script's own list (docker, python3 and npx on 2026-11-30). A check list
+  frozen on "no session can run Docker" had to be amended after the runs. Read the
+  `permission_denials` and the tool calls in `timing.json` before stating what a session could do.
+- **`run_evals.py` rewrites `runs.json` on every call.** Two cells under one `--label` share the
+  directory, and the second call leaves only its own runs listed: keep a copy after each cell
+  and merge the `runs` lists before `judge.py packets`.
+- **A packet holds every file of the project after the run.** A binary file (a `.pyc`) fails
+  the judge call with "embedded null byte", and a rendered SVG the session left behind fails
+  it with "Argument list too long", on every retry. Replace that file's content in the packet
+  with a one-line marker and run `judge` again.
 - **Close stdin on every nested `claude -p`** (`stdin=subprocess.DEVNULL`): the CLI appends
   piped stdin to the prompt. The helpers do this.
 - **Start headless sessions with `SHELL=/bin/bash`.** The author's zsh aliases `ls` to `eza`,

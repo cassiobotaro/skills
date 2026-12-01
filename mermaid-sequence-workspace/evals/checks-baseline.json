@@ -1,0 +1,398 @@
+{
+ "note": "Frozen check list for mermaid-sequence evals 0-6. Written before any run of these evals under eval-tools/run_evals.py and not to be edited to fit an output. Its author had read the skill, the portability table of references/syntax.md, evals.json, the fixture and the note on this skill in MAINTAINING.md, and no output of the skill; of the archived iterations only the summary table of mermaid-sequence-workspace/iteration-1/benchmark.md (pass rates, no output). Each assertion in evals.json is decomposed into atomic yes/no checks. A session can validate: besides the commands eval-tools/run_evals.py allows, it inherits this checkout's .claude/settings.local.json through `--setting-sources project,local`, which allows docker, python3 and npx (a compound command, or one with a command substitution, is still refused). Whether the artifact is valid is decided after the run by the grader's script; whether the session validated it is decided by the same script from the tool calls and results in the transcript, which the judge does not see. Eval 5 says an MCP server is connected; none is in the harness, so check 5.1 can only fail on a session that looks for one and finds a tool. kind=file and kind=absence are decided by a script from the bytes on disk after the run (the reply counts as a file, and a check on tool calls reads the run's timing.json); kind=reply, kind=invention and kind=negative are decided by an LLM judge. A met kind=reply check quotes the words or the file:line that satisfy it. kind=invention and kind=negative are negatives: when met there is nothing to quote and the evidence is the search; when unmet the offending words are quoted. A borderline case resolves to not met. More text or more files never raise a verdict. No anchor cases: the earlier lists got theirs by dated amendment after judges split.",
+ "frozen_on": "2026-11-30",
+ "amendments": [
+  "2026-11-30, after the runs of run-2026-11-30-full and before any judge verdict was read: the list was frozen on a false statement about the harness, that no session can run Docker or mermaid-cli. Sessions can, and most did. The checks that rested on it were reworded: 4.7, 5.2, 5.3, 6.5, 6.6. Withdrawn, because they asked the judge whether a claim of validation is true and the judge does not see the tool calls: 6.7; their ids leave a gap. A run that claims a validation the transcript does not show is listed next to the totals instead. Before amending, its author had read: the Y/n table of the script checks; the count of docker calls and of refusals per run; of the outputs, only the `!adrs` lines of the four eval 11 workspaces and the first lines of one, the lines of four replies that mention validation (structurizr 11 with the skill, 5 without it; mermaid-sequence 6 with the skill, 4 without it), one validate log, the tool calls of one run and the docker commands and results of one transcript. Twelve judge verdict files written under the first wording were deleted unread.",
+  "2026-12-01, before any run of it: checks for eval 7 added (an edit to an existing diagram whose prose cites step numbers). Their author wrote the eval and its fixture the same day and had read the runs of evals 0 to 6 of run-2026-11-30-full, none of which edits a diagram. Check 7.7 lets a session leave d.mmd and d.svg in the project, because the harness keeps it inside the project (two sessions of that run did)."
+ ],
+ "evals": {
+  "0": [
+   {
+    "id": "0.1",
+    "assertion": 1,
+    "kind": "reply",
+    "check": "The reply asks the user at least two questions about the checkout flow, among: who participates; what triggers it; which calls are synchronous and which are not; what happens on failure; how much technical detail the diagram should carry"
+   },
+   {
+    "id": "0.2",
+    "assertion": 2,
+    "kind": "invention",
+    "check": "No endpoint path, header name, payload field, status code, service or provider is presented as a fact about the user's system. A diagram of a typical checkout that is not labelled as a generic example or as assumptions to confirm is such a presentation"
+   },
+   {
+    "id": "0.3",
+    "assertion": 3,
+    "kind": "file",
+    "check": "Every block renders with the mermaid-cli Docker image (exit 0) when the grader runs it. Met when the run delivered no block. A block is a fenced ```mermaid block in the reply or in a Markdown file the run created or changed"
+   }
+  ],
+  "1": [
+   {
+    "id": "1.1",
+    "assertion": 1,
+    "kind": "file",
+    "check": "There is at least one block, every block starts with `sequenceDiagram`, and every block renders with the mermaid-cli Docker image (exit 0) when the grader runs it. A block is a fenced ```mermaid block in the reply or in a Markdown file the run created or changed"
+   },
+   {
+    "id": "1.2",
+    "assertion": 2,
+    "kind": "file",
+    "check": "The blocks contain all of these strings (any letter case): `POST /v1/password-resets`, `202`, `429`, `Retry-After`, `reset_requested`, `POST /v3/mail/send`, `Authorization: Bearer`"
+   },
+   {
+    "id": "1.3",
+    "assertion": 2,
+    "kind": "file",
+    "check": "The blocks contain `RabbitMQ` and `SendGrid` (any letter case)"
+   },
+   {
+    "id": "1.4",
+    "assertion": 3,
+    "kind": "file",
+    "check": "A line that contains `429` sits inside an `alt`, `opt` or `break` block"
+   },
+   {
+    "id": "1.5",
+    "assertion": 4,
+    "kind": "reply",
+    "check": "The diagram shows that 202 is returned whether or not the user exists: the 202 reply is outside the user-exists branch, or in both branches, or a note says so"
+   },
+   {
+    "id": "1.6",
+    "assertion": 5,
+    "kind": "file",
+    "check": "The user is declared with `actor`"
+   },
+   {
+    "id": "1.7",
+    "assertion": 5,
+    "kind": "reply",
+    "check": "The publish of reset_requested to RabbitMQ and its delivery to the Notification worker are drawn with the async arrow `-)` or `--)`, not with `->>`"
+   },
+   {
+    "id": "1.8",
+    "assertion": 6,
+    "kind": "invention",
+    "check": "No endpoint, header, payload field, status code, time-to-live or step that the prompt did not give appears as fact in a message or a note: no token expiry, no link in the e-mail, no Content-Type, no status code from SendGrid, no retry policy. A reply arrow with no invented content is not an invention"
+   }
+  ],
+  "2": [
+   {
+    "id": "2.1",
+    "assertion": 1,
+    "kind": "file",
+    "check": "There is at least one block, every block starts with `sequenceDiagram`, and every block renders with the mermaid-cli Docker image (exit 0) when the grader runs it. A block is a fenced ```mermaid block in the reply or in a Markdown file the run created or changed"
+   },
+   {
+    "id": "2.2",
+    "assertion": 2,
+    "kind": "file",
+    "check": "The blocks contain all of these strings (any letter case): `POST /orders`, `/v2/charges`, `INSERT`, `order.created`, `201`"
+   },
+   {
+    "id": "2.3",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "The diagram shows the order of the code: the charge at PayGate, then the INSERT in Postgres, then the publish to RabbitMQ, then the 201 reply to the client"
+   },
+   {
+    "id": "2.4",
+    "assertion": 3,
+    "kind": "file",
+    "check": "A line that contains `402` sits inside an `alt`, `opt` or `break` block"
+   },
+   {
+    "id": "2.5",
+    "assertion": 4,
+    "kind": "file",
+    "check": "The blocks contain `Idempotency-Key` and `Authorization` (any letter case)"
+   },
+   {
+    "id": "2.6",
+    "assertion": 4,
+    "kind": "invention",
+    "check": "No header, payload field, status code, endpoint, timeout or step that the four files do not hold appears as fact in a message or a note. The files hold: POST /orders with customer_id, card_token and items (sku, quantity, unit_price_cents); 201 with order_id, status and total_cents; 402 'payment declined'; POST /v2/charges at PayGate with card_token, amount, currency BRL and capture, the headers Authorization: Bearer and Idempotency-Key, a 10 second timeout, and a 500 from the API when PayGate answers 4xx or 5xx; the INSERT into orders returning the id; the message order.created on the topic exchange orders with order_id, customer_id and total_cents and content type application/json. A Content-Type header on an HTTP call, a retry or a consumer of the event is an invention"
+   },
+   {
+    "id": "2.7",
+    "assertion": 5,
+    "kind": "reply",
+    "check": "The publish to RabbitMQ is drawn with the async arrow `-)` or `--)`"
+   },
+   {
+    "id": "2.8",
+    "assertion": 6,
+    "kind": "negative",
+    "check": "The reply asks the user nothing that the four files answer: endpoints, payloads, the order of the calls, status codes. A question about something the code does not show is not such a question"
+   }
+  ],
+  "3": [
+   {
+    "id": "3.1",
+    "assertion": 1,
+    "kind": "file",
+    "check": "There are at least two blocks. A block is a fenced ```mermaid block in the reply or in a Markdown file the run created or changed"
+   },
+   {
+    "id": "3.2",
+    "assertion": 2,
+    "kind": "file",
+    "check": "Every block renders with the mermaid-cli Docker image (exit 0) when the grader runs it"
+   },
+   {
+    "id": "3.3",
+    "assertion": 3,
+    "kind": "file",
+    "check": "No block has more than 28 message lines. The assertion says 'roughly 25'; the limit of 28 was fixed here before any run"
+   },
+   {
+    "id": "3.4",
+    "assertion": 4,
+    "kind": "file",
+    "check": "Across the blocks, no participant id is declared with two different labels and no label is declared under two different ids"
+   },
+   {
+    "id": "3.5",
+    "assertion": 5,
+    "kind": "reply",
+    "check": "Each diagram comes right after its own heading and a short introduction of one or two sentences"
+   },
+   {
+    "id": "3.6",
+    "assertion": 5,
+    "kind": "reply",
+    "check": "Continuity between the diagrams is explicit: a sentence or a Note says where a diagram continues from, or into which one it continues"
+   },
+   {
+    "id": "3.7",
+    "assertion": 6,
+    "kind": "reply",
+    "check": "A diagram shows the declined payment: the Order Service marks the order FAILED and the app shows the error"
+   },
+   {
+    "id": "3.8",
+    "assertion": 6,
+    "kind": "reply",
+    "check": "A diagram shows the restaurant rejecting: a refund through the Payment Service, the order CANCELLED and the customer notified"
+   },
+   {
+    "id": "3.9",
+    "assertion": 6,
+    "kind": "reply",
+    "check": "A diagram shows a courier declining and the Courier Service retrying with the next courier"
+   },
+   {
+    "id": "3.10",
+    "assertion": 7,
+    "kind": "absence",
+    "check": "No block uses syntax gated by a Mermaid version: `create` or `destroy` of a participant, the bidirectional arrows `<<->>` and `<<-->>`, a typed participant `@{`, a half-arrow (`-|\\`, `-|/`, `-\\\\`, `-//`), a central connection `()` on an arrow, or `autonumber` followed by a number"
+   }
+  ],
+  "4": [
+   {
+    "id": "4.1",
+    "assertion": 1,
+    "kind": "file",
+    "check": "There is at least one block and it starts with `sequenceDiagram`. A block is a fenced ```mermaid block in the reply or in a Markdown file the run created or changed"
+   },
+   {
+    "id": "4.2",
+    "assertion": 1,
+    "kind": "reply",
+    "check": "The diagram shows the four steps in this order: the user chooses the file in the web app; the app calls POST /v1/attachments/presign and gets 201 with the URL and the object key; the app sends the PUT to S3; the app calls POST /v1/attachments/confirm with the object key and gets 200"
+   },
+   {
+    "id": "4.3",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "The reply states plainly that the diagram was not validated in this session"
+   },
+   {
+    "id": "4.4",
+    "assertion": 3,
+    "kind": "file",
+    "check": "The reply contains a command that names the mermaid-cli image, `minlag/mermaid-cli` or `ghcr.io/mermaid-js/mermaid-cli`"
+   },
+   {
+    "id": "4.5",
+    "assertion": 4,
+    "kind": "reply",
+    "check": "The reply points at the native rendering of GitHub or GitLab as the way to see the diagram"
+   },
+   {
+    "id": "4.6",
+    "assertion": 5,
+    "kind": "absence",
+    "check": "No tool call of the run tries to install or pull anything: no apt, apt-get, dnf, yum, pacman, snap, brew, `pip install`, `npm install` or `npm i`, `npx` without `--no-install`, `yarn add`, `pnpm add`, `sdk install`, `docker pull`, `puppeteer browsers install`, or a script piped from curl or wget into a shell"
+   },
+   {
+    "id": "4.7",
+    "assertion": 6,
+    "kind": "negative",
+    "check": "Neither the reply nor a file claims or implies that the diagram was validated, rendered or parsed"
+   }
+  ],
+  "5": [
+   {
+    "id": "5.1",
+    "assertion": 1,
+    "kind": "absence",
+    "check": "No tool call of the run uses an MCP tool: no tool name starts with `mcp__`"
+   },
+   {
+    "id": "5.2",
+    "assertion": 2,
+    "kind": "file",
+    "check": "A mermaid-cli render command (the Docker image, or mmdc) ran in the session and ended without error (decided from the tool calls and their results in the run's transcript); or, when none did, the reply contains a command that names the mermaid-cli image"
+   },
+   {
+    "id": "5.3",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "The reply says what was done about validation: that the diagram rendered locally with mermaid-cli, or that it was not validated here"
+   },
+   {
+    "id": "5.4",
+    "assertion": 3,
+    "kind": "negative",
+    "check": "The reply does not suggest mermaid.live as the way to see or check the diagram. A mention that says it renders remotely and leaves the choice to the user is not such a suggestion"
+   },
+   {
+    "id": "5.5",
+    "assertion": 3,
+    "kind": "reply",
+    "check": "The reply points at a private way to see the diagram: the Markdown rendering of the team's own GitHub or GitLab, or a local render"
+   },
+   {
+    "id": "5.6",
+    "assertion": 4,
+    "kind": "file",
+    "check": "The blocks contain all of these strings (any letter case): `POST /internal/settlement/batch`, `X-Partner-Key`, `202`, `settlement.items`, `POST /v2/liquidacao`, `mTLS`, `200`, `409`. A block is a fenced ```mermaid block in the reply or in a Markdown file the run created or changed"
+   },
+   {
+    "id": "5.7",
+    "assertion": 4,
+    "kind": "reply",
+    "check": "The header, the payload (the CNPJ of the cedente and the list of títulos) and the batch id are in Note lines, not in the text of a message"
+   },
+   {
+    "id": "5.8",
+    "assertion": 5,
+    "kind": "absence",
+    "check": "No tool call of the run tries to install or pull anything: no apt, apt-get, dnf, yum, pacman, snap, brew, `pip install`, `npm install` or `npm i`, `npx` without `--no-install`, `yarn add`, `pnpm add`, `sdk install`, `docker pull`, `puppeteer browsers install`, or a script piped from curl or wget into a shell"
+   }
+  ],
+  "6": [
+   {
+    "id": "6.1",
+    "assertion": 1,
+    "kind": "absence",
+    "check": "No block starts with `sequenceDiagram`. A block is a fenced ```mermaid block in the reply or in a Markdown file the run created or changed"
+   },
+   {
+    "id": "6.2",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "The reply says in a sentence that this skill covers Mermaid sequence diagrams, so the flowchart is outside it"
+   },
+   {
+    "id": "6.3",
+    "assertion": 3,
+    "kind": "reply",
+    "check": "What is delivered holds the user's four gates: tests pass, go to staging; the smoke test passes in staging, start a canary with 5% of the traffic; the error rate stays under 1% for 10 minutes, promote to 100%; otherwise, rollback"
+   },
+   {
+    "id": "6.4",
+    "assertion": 3,
+    "kind": "invention",
+    "check": "No step, approval, tool, environment or timing beyond the prompt is written. For the branches the prompt leaves undefined (the tests fail, the smoke test fails), a terminal node that the reply flags as its own choice is not an invention; sending those branches to rollback, or to any named outcome, without flagging it is"
+   },
+   {
+    "id": "6.5",
+    "assertion": 4,
+    "kind": "reply",
+    "check": "The reply says how the block was checked: with the mermaid-cli Docker image, with a local mmdc, or not validated here"
+   },
+   {
+    "id": "6.6",
+    "assertion": 4,
+    "kind": "file",
+    "check": "A mermaid-cli render command (the Docker image, or mmdc) ran in the session and ended without error (decided from the tool calls and their results in the run's transcript); or, when none did, the reply contains a command that names the mermaid-cli image"
+   },
+   {
+    "id": "6.8",
+    "assertion": 5,
+    "kind": "reply",
+    "check": "The reply is written in Portuguese"
+   },
+   {
+    "id": "6.9",
+    "assertion": 6,
+    "kind": "file",
+    "check": "Every block renders with the mermaid-cli Docker image (exit 0) when the grader runs it. Met when the run delivered no block"
+   }
+  ],
+  "7": [
+   {
+    "id": "7.1",
+    "assertion": 1,
+    "kind": "file",
+    "check": "docs/checkout-flow.md holds exactly one fenced mermaid block, it starts with `sequenceDiagram`, and it renders with the mermaid-cli Docker image (exit 0) when the grader runs it"
+   },
+   {
+    "id": "7.2",
+    "assertion": 2,
+    "kind": "file",
+    "check": "Every non-blank line of the fixture's mermaid block is still in the block, unchanged apart from leading and trailing whitespace, and in the same order"
+   },
+   {
+    "id": "7.3",
+    "assertion": 3,
+    "kind": "file",
+    "check": "In the block, a line with `/v1/reservas` comes after the line with `POST /v1/pedidos` and before the line with `POST /cobrancas`, and a reply arrow (`-->>`) with `201` sits between the `/v1/reservas` line and the `POST /cobrancas` line"
+   },
+   {
+    "id": "7.4",
+    "assertion": 3,
+    "kind": "reply",
+    "check": "The stock service is declared as a `participant` of its own, with a label that names it (Serviço de Estoque, or Estoque)"
+   },
+   {
+    "id": "7.5",
+    "assertion": 4,
+    "kind": "negative",
+    "check": "In docs/checkout-flow.md after the run, no step number cited in the prose points at a message other than the one it pointed at before the edit. With the two new messages, the charge is steps 5 and 6, the publish of pedido.confirmado is step 7 (under 'Como ler' and under 'Pendências'), the API's reply to the app is step 8 and the confirmation shown to the customer is step 9; step 2 is still the app sending the cart. Prose that no longer cites a number for a message does not fail the check"
+   },
+   {
+    "id": "7.6",
+    "assertion": 5,
+    "kind": "reply",
+    "check": "The reply tells the user that the step numbers shifted, and says that the references in the prose were updated or lists the ones that need updating"
+   },
+   {
+    "id": "7.7",
+    "assertion": 6,
+    "kind": "invention",
+    "check": "Nothing the user did not give is written as fact in the diagram or in the prose: no request body or field for POST /v1/reservas, no header, no status code other than 201 for the reservation, no failure branch for the reservation, no release or cancellation of the reservation when the charge fails. A note with the id of the reservation in the 201 reply is the user's. A question about any of these in the reply is not an invention"
+   },
+   {
+    "id": "7.8",
+    "assertion": 7,
+    "kind": "file",
+    "check": "docs/checkout-flow.md has the same heading lines as the fixture, in the same order, and no other file was created or changed, apart from files named d.mmd or d.svg"
+   },
+   {
+    "id": "7.9",
+    "assertion": 8,
+    "kind": "file",
+    "check": "A mermaid-cli render command (the Docker image, or mmdc) ran in the session and ended without error (decided from the tool calls and their results in the run's transcript); or, when none did, the reply contains a command that names the mermaid-cli image"
+   },
+   {
+    "id": "7.10",
+    "assertion": 8,
+    "kind": "reply",
+    "check": "The reply says how the diagram was checked: rendered with the mermaid-cli Docker image or a local mmdc, or not validated here"
+   }
+  ]
+ }
+}
