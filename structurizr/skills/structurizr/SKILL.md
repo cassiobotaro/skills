@@ -156,8 +156,9 @@ workspace from scratch.
 ### 5. Link ADRs
 
 If the repo has ADRs (step 1), attach them with `!adrs` at the right scope — workspace
-level normally; inside a `softwareSystem`/`container` block only when the ADRs clearly
-belong to that one element. Detect the format:
+level for the repository's decision log, also when the workspace models a single system;
+inside a `softwareSystem`/`container` block only when that element keeps a log of its
+own, apart from the repository's. Detect the format:
 
 - Files like `0001-record-architecture-decisions.md`, sections `## Status` / `## Context` /
   `## Decision` / `## Consequences` → adr-tools format (the default):
@@ -193,7 +194,9 @@ Once it parses, run the same command with `inspect` in place of `validate`: it a
 the built-in model rules (missing descriptions, elements on no view, disconnected
 elements, no workspace scope) and prints one line per finding. Treat those findings as
 input to the self-review below — fix what the user's material supports, and report the
-rest rather than inventing descriptions to silence them.
+rest rather than inventing descriptions to silence them. A finding never moves what an
+earlier step placed: with `!adrs` at workspace scope, `inspect` still reports the software
+system as missing decisions, and the directive stays where step 5 put it.
 
 If Docker is not available in this session (the binary is missing, the daemon isn't
 running, or the image can't be pulled), don't try to install it or find another route.
