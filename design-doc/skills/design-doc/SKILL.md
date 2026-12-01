@@ -335,5 +335,5 @@ the rendering fallbacks, and the delegation rules for the `structurizr` and
 
 The structure and writing guidance condense Cássio Botaro's "Design Docs" series with
 practices from Malte Ubl's "Design Docs at Google", Rina Artstain's "How to write an
-effective design document", and Gergely Orosz's "RFCs and design docs". See
-`NOTICE.md`.
+effective design document", Gergely Orosz's "RFCs and design docs", and the Tech Leads
+Club skill *create-technical-design-doc*. See `NOTICE.md`.
