@@ -1,6 +1,6 @@
 {
   "skill_name": "unslop",
-  "note": "Six evals. Fixture directories under files/ are copied into the run's working directory as the project root before the prompt is given. Every eval names the skill, because it is explicit only. None has been run yet: there is no checks-baseline.json and no iteration directory.",
+  "note": "Six evals. Fixture directories under files/ are copied into the run's working directory as the project root before the prompt is given. Every eval names the skill, because it is explicit only. The assertions are split into atomic checks in checks-baseline.json (see eval-tools/README.md); the results are in the skill's note in MAINTAINING.md.",
   "fixture_strip": 2,
   "smoke": [
     2,
