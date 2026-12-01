@@ -11,9 +11,9 @@ description: >
   write, update, improve, or review documentation or one of those documents ("write the
   README", "document how to deploy this", "review this runbook", "write the PR
   description", "escreve a documentação", "melhora esse README"), even if they never say
-  "technical writing", and when another skill tells you to apply it to prose that skill
-  wrote. Do not use it for a design doc, an ADR, a diagram, code comments, an email or a
-  chat message, an explanation asked in conversation, or a request to run unslop by name.
+  "technical writing". Do not use it for a design doc, an ADR, a diagram, code comments,
+  an email or a chat message, an explanation asked in conversation, or a request to run
+  unslop by name.
 ---
 
 # Technical writing
@@ -216,13 +216,6 @@ delete the sentence and do not guess.
 **"Review".** Report before editing, in two groups: questions for the author (an actor
 or a fact that only they know, a reader the document never settles) and proposed edits,
 each with its reason. Quote the sentence. Apply what the user chooses.
-
-## When another skill calls this one
-
-Apply the actor pass (step 4) and the rules for the sentence and the words to the prose
-that skill wrote in this turn, before `unslop` runs. Structure, headings, templates, and
-tool-parsed text belong to the calling skill and stay as they are. An actor nobody
-established goes where that skill puts its open questions. Add no report of your own.
 
 ## Deliver
 

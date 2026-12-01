@@ -115,8 +115,6 @@ existing docs, the conversation. Then:
 - **Revising someone's text.** Keep the sentence as the author wrote it and put the
   question in the reply: "'Backups are rotated weekly': nothing in the repository says
   what rotates them. Who or what does?"
-- **Called by another skill.** The question goes where that skill puts its open
-  questions.
 
 Never settle it with "the system", and never promote a likely candidate. A reader who
 knows the real actor stops trusting the rest of the document.
