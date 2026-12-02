@@ -192,6 +192,17 @@ docker run --rm -u $(id -u):$(id -g) \
 resolve offline.) Fix every reported error and re-run until it exits clean. If the DSL
 lives somewhere other than the repo root, mount that directory instead.
 
+When you run this command yourself, or any other `docker` command of this skill, make
+it a call of its own with the values written in: one `docker run` and nothing else in
+the call, with the output of `id -u` and `id -g` (run them once, before) and the
+absolute path of the directory where the block has `$(id -u)`, `$(id -g)` and `"$PWD"`.
+No loop over `validate` and `inspect`, no edit chained before it and no `$?` after it:
+a loop variable is a variable too, and the exit code comes back with the result. A host
+that checks each command against what the user allowed cannot check one that holds a
+substitution or a variable, so it refuses the call or stops to ask the user every time.
+The command you hand to the user keeps the block's form, which works on any account and
+in any directory.
+
 Once it parses, run the same command with `inspect` in place of `validate`: it applies
 the built-in model rules (missing descriptions, elements on no view, disconnected
 elements, no workspace scope) and prints one line per finding. Treat those findings as
