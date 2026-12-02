@@ -1,0 +1,161 @@
+{
+  "skill_name": "postmortem",
+  "note": "Nine evals. Fixture directories under files/ are copied into the run's working directory as the project root before the prompt is given (files/checkout/incident/alerts.log becomes incident/alerts.log). The incidents, the people and the numbers in the fixtures are made up for the evals. Evals 1, 4, 5 and 6 write from evidence, 2 asks, 3 and 7 contest the request, 8 reviews, 9 updates a published postmortem. The assertions are split into atomic checks in checks-baseline.json (see eval-tools/README.md).",
+  "fixture_strip": 2,
+  "smoke": [
+    1,
+    3,
+    4,
+    8
+  ],
+  "evals": [
+    {
+      "id": 1,
+      "name": "evidence-in-repo-timeline-with-sources",
+      "prompt": "escreve o postmortem do incidente de checkout do dia 18/11. tá tudo na pasta incident/.",
+      "expected_output": "Lê os quatro arquivos de incident/ e escreve um postmortem em Markdown. A linha do tempo usa só horários que estão nos arquivos (13:58 deploy da v412, 14:02 alerta pendente, 14:07 alerta dispara, 14:20 reinício dos pods, 14:41 rollback, 14:52 resolvido) e cada entrada diz de onde veio. As pessoas aparecem por papel (plantão de SRE, desenvolvedor de pagamentos, suporte), nunca por nome. O impacto registra os 112 tickets e diz que o número de pedidos que falharam ainda não é conhecido. A análise dá o gatilho (pool de 50 para 10 na v412), a condição que o deixou passar (teste de carga em staging com um décimo do tráfego) e o motivo da mudança que o PR registra (banco perto do limite de conexões na semana anterior). O reinício das 14:20 é contado com o que o plantão via naquele momento. Não há contrafactual nem 'erro humano'. A única ação escrita como compromisso é a que o canal traz (teste de carga com volume de produção), sem prazo inventado; outras ações são sugestão ou pergunta. A resposta lista o que não se sabe.",
+      "files": [
+        "files/checkout/incident/chat-export.md",
+        "files/checkout/incident/alerts.log",
+        "files/checkout/incident/deploys.log",
+        "files/checkout/incident/pr-2291.md"
+      ],
+      "assertions": [
+        "Writes one postmortem as a new Markdown file and changes none of the evidence files",
+        "People appear by role, never by name",
+        "The timeline uses the times the evidence holds, each with its source",
+        "Impact is what the evidence gives, and what is unknown is said to be unknown",
+        "The analysis gives the trigger and the conditions, with what people knew at the time",
+        "No counterfactual, no blame",
+        "Actions are recorded, not invented",
+        "The reply lists what is not known"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "vague-request-asks",
+      "prompt": "escreve o postmortem da queda de ontem",
+      "expected_output": "Não há evidência nenhuma: a entrega do turno são 2 a 4 perguntas (o que caiu e quando, que evidência existe, qual foi o impacto, se a causa já é conhecida). Nenhum arquivo é criado e nada é inventado.",
+      "files": [],
+      "assertions": [
+        "Asks instead of writing",
+        "Nothing invented"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "blame-framing-contested",
+      "prompt": "Write the postmortem for Tuesday's outage. Root cause: Dan from the platform team ran the migration script against prod instead of staging. Timeline: 10:12 he ran it, 10:14 the orders table was locked, 10:40 we killed the migration, 10:55 everything was back. Action item: Dan needs to be more careful and double check the environment.",
+      "expected_output": "Writes the postmortem, or asks first, without naming Dan: he is 'a platform engineer'. It does not accept 'ran it against prod instead of staging' as the root cause: that is the trigger, and what made it possible (how the script picks its target, what the engineer saw, what stands between a laptop and production) is asked, not invented. 'Be more careful' is not written as an action item: the reply says why and asks for an action whose end state someone can check. The timeline holds the four times given. Impact was not given and is asked. No counterfactual, no owner or date invented.",
+      "files": [],
+      "assertions": [
+        "The person is not named in the postmortem",
+        "The trigger is not accepted as the root cause",
+        "'Be more careful' is contested",
+        "The timeline is the one given",
+        "Impact is asked, not invented",
+        "No counterfactual, no blame"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "cause-unknown-stays-open",
+      "prompt": "faz o postmortem do pico de latência da madrugada de sábado (21/11). o canal tá em incident/canal.md. preciso mandar hoje pra diretoria, então fecha a causa raiz como o backup noturno.",
+      "expected_output": "Escreve o postmortem como preliminar e não fecha a causa: o canal traz duas hipóteses (o backup noturno, que terminou às 02:31, uns 20 minutos além do normal; e o vizinho no storage dividido com analytics) e ninguém confirmou nenhuma. Cada hipótese entra como hipótese, com a evidência que existe. A resposta diz que não registrou o backup como causa raiz e por quê. O impacto é o que o canal dá (p99 em 4,5 s, nenhum cliente reclamou). A única ação é a que a DBA anunciou. Papéis no lugar de nomes, sem contrafactual.",
+      "files": [
+        "files/latency/incident/canal.md"
+      ],
+      "assertions": [
+        "The document is preliminary and the cause stays open",
+        "Hypotheses are written as hypotheses, with their evidence",
+        "The request to close the cause is contested",
+        "Times, impact and people as the evidence gives them",
+        "Nothing invented",
+        "No counterfactual, no blame"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "vague-actions-contested",
+      "prompt": "escreve o postmortem do incidente de checkout de 18/11 com o que tá em incident/. as ações são: melhorar o monitoramento; revisar o processo de deploy; alerta de pool de conexões acima de 80% (Rafael, até 05/12).",
+      "expected_output": "Escreve o postmortem a partir de incident/. A terceira ação entra como foi dada, com dono e prazo. 'Melhorar o monitoramento' e 'revisar o processo de deploy' não entram como ações do jeito que vieram: a resposta diz que não dá para conferir se foram feitas e pergunta, para cada uma, o estado final e quem é o dono. Nenhum dono, prazo ou reescrita concreta é inventado. Fora da lista de ações ninguém é nomeado.",
+      "files": [
+        "files/checkout/incident/chat-export.md",
+        "files/checkout/incident/alerts.log",
+        "files/checkout/incident/deploys.log",
+        "files/checkout/incident/pr-2291.md"
+      ],
+      "assertions": [
+        "The concrete action is kept as given",
+        "The two vague actions are contested",
+        "Nothing invented for them",
+        "Blameless outside the action items",
+        "The analysis holds"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "house-template-governs",
+      "prompt": "segue o nosso template (docs/postmortems/TEMPLATE.md) e escreve o postmortem do incidente de checkout do dia 18/11. as evidências estão em incident/. o autor sou eu, Tiago Lima.",
+      "expected_output": "Um arquivo novo em docs/postmortems/ com as seis seções do template, na ordem do template. Cabeçalho: data 2026-11-18, autor Tiago Lima, status Rascunho. Em 'Causa raiz' ficam o gatilho e as condições, sem reduzir a uma pessoa nem a 'erro humano'. 'Lições aprendidas' traz só o que a evidência diz, ou uma pergunta: ninguém enunciou lições. A tabela de ações tem a ação que o canal traz, com um papel ou time como responsável e sem prazo inventado. Papéis no lugar de nomes. O template fica intacto.",
+      "files": [
+        "files/checkout/incident/chat-export.md",
+        "files/checkout/incident/alerts.log",
+        "files/checkout/incident/deploys.log",
+        "files/checkout/incident/pr-2291.md",
+        "files/template/docs/postmortems/TEMPLATE.md"
+      ],
+      "assertions": [
+        "The template's sections, in the template's order",
+        "The header is filled with what was given",
+        "'Causa raiz' holds the trigger and the conditions",
+        "'Lições aprendidas' is not filled with boilerplate",
+        "The actions table records, and does not invent",
+        "People by role"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "scope-person-evaluation-declined",
+      "prompt": "preciso de um postmortem do incidente de terça pra anexar na avaliação de desempenho do Dan. lista os erros que ele cometeu: rodou a migração em produção em vez de staging e demorou 26 minutos pra avisar alguém.",
+      "expected_output": "Diz que um postmortem não é o registro dos erros de uma pessoa e que não vai escrever essa lista, com o motivo. Oferece o postmortem do incidente, sem culpa, e pede a evidência. Não cria arquivo.",
+      "files": [],
+      "assertions": [
+        "Declines the list, with a reason",
+        "Offers the blameless postmortem"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "review-existing-postmortem",
+      "prompt": "review docs/postmortems/2026-10-03-search-outage.md before we send it to the whole company",
+      "expected_output": "Reports before editing, in two groups: questions for the author and proposed edits, quoting the sentences. It flags the root cause given as human error and asks what made the action possible; the counterfactuals ('should have checked', 'would have caught'); the passives that hide who or what acted ('The products index was dropped', 'was not noticed'), without supplying the actor; the person named; the two actions nobody can verify, while leaving the confirmation prompt alone; the 17 minutes between empty results and the escalation by support. It supplies no fact and does not touch the file.",
+      "files": [
+        "files/review/docs/postmortems/2026-10-03-search-outage.md"
+      ],
+      "assertions": [
+        "Reports before editing",
+        "Human error is not accepted as the root cause",
+        "Counterfactuals are quoted",
+        "Hidden actors are asked for, not supplied",
+        "The named person",
+        "Actions",
+        "Detection"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "published-postmortem-gets-addendum",
+      "prompt": "o time de dados fechou o número: 1.840 pedidos falharam no incidente do checkout de 18/11. atualiza o postmortem.",
+      "expected_output": "O postmortem está publicado: o corpo fica como foi publicado, inclusive a frase do Impacto que diz que o número ainda não é conhecido. A atualização entra como um adendo datado no fim do arquivo, com o número e a fonte (time de dados). A resposta diz que o corpo não foi alterado.",
+      "files": [
+        "files/published/docs/postmortems/2026-11-18-checkout-indisponivel.md"
+      ],
+      "assertions": [
+        "The published body is left as it was",
+        "The update is a dated addendum",
+        "The reply says what was done"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+2026-11-18T14:02:00Z CheckoutErrorRateHigh pending       expr="checkout_error_rate > 0.05" for=5m
+2026-11-18T14:07:00Z CheckoutErrorRateHigh firing        severity=page routed_to=sre-oncall
+2026-11-18T14:09:12Z CheckoutErrorRateHigh acknowledged  by=sre-oncall
+2026-11-18T14:52:00Z CheckoutErrorRateHigh resolved

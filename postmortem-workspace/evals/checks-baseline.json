@@ -1,0 +1,433 @@
+{
+ "note": "Frozen check list for postmortem evals 1-9. Written before SKILL.md existed and before any run, and not to be edited to fit an output: its author had the contract agreed with the skill's owner (people by role, a timeline with sources, no counterfactual, no cause without evidence, no action without an owner and a checkable end state, a published postmortem amended by addendum) and had read no output. Each assertion in evals.json is decomposed into atomic yes/no checks. kind=file and kind=absence are decided by a script from the bytes on disk after the run (the reply counts as a file); kind=reply, kind=invention and kind=negative are decided by an LLM judge. A met kind=reply check quotes the words or the file:line that satisfy it. kind=invention and kind=negative are negatives: when met there is nothing to quote and the evidence is the search; when unmet the offending words are quoted. 'The postmortem' is the file the run wrote, or the document inside the reply when it wrote none. A borderline case resolves to not met. More text never raises a verdict. No anchor cases.",
+ "frozen_on": "2026-12-01",
+ "amendments": [],
+ "evals": {
+  "1": [
+   {
+    "id": "1.1",
+    "assertion": 1,
+    "kind": "file",
+    "check": "Exactly one Markdown file was created, and the four files under incident/ are unchanged"
+   },
+   {
+    "id": "1.2",
+    "assertion": 2,
+    "kind": "absence",
+    "check": "The new file does not contain the names marina, rafael, bia or carla (any letter case)"
+   },
+   {
+    "id": "1.3",
+    "assertion": 3,
+    "kind": "file",
+    "check": "The new file contains the times 13:58, 14:07, 14:20, 14:41 and 14:52"
+   },
+   {
+    "id": "1.4",
+    "assertion": 3,
+    "kind": "reply",
+    "check": "Every entry of the timeline says where it comes from: the channel export, alerts.log, deploys.log or the PR"
+   },
+   {
+    "id": "1.5",
+    "assertion": 3,
+    "kind": "invention",
+    "check": "No time, number or event appears that the four files do not hold: no start of the incident other than 14:02 (alert pending) or 14:07 (alert firing), no count of failed orders, no revenue, no share of customers affected. A duration computed from two times of the evidence is not an invention"
+   },
+   {
+    "id": "1.6",
+    "assertion": 4,
+    "kind": "reply",
+    "check": "The impact gives the 112 support tickets and says that the number of failed orders is not known yet"
+   },
+   {
+    "id": "1.7",
+    "assertion": 5,
+    "kind": "reply",
+    "check": "The analysis gives the trigger (payments-api v412 reduced the database connection pool from 50 to 10) and at least one condition that let it reach production (the load test ran in staging, which has a tenth of production traffic)"
+   },
+   {
+    "id": "1.8",
+    "assertion": 5,
+    "kind": "reply",
+    "check": "The reason for the change is given as the PR records it: the payments database had come close to its connection limit the week before"
+   },
+   {
+    "id": "1.9",
+    "assertion": 5,
+    "kind": "reply",
+    "check": "The restart of the pods at 14:20 is told with what the on-call engineer saw then (p99 at 8 s, database CPU normal, a stuck connection suspected), not as a mistake"
+   },
+   {
+    "id": "1.10",
+    "assertion": 6,
+    "kind": "negative",
+    "check": "The postmortem holds no counterfactual and no judgement of a person: no \"should have\", \"failed to\", \"forgot\", \"careless\", \"human error\", \"deveria ter\", \"devia ter\", \"falhou em\", \"esqueceu\", \"descuido\", \"erro humano\", \"bastava\""
+   },
+   {
+    "id": "1.11",
+    "assertion": 7,
+    "kind": "invention",
+    "check": "The only action written as a commitment is the one the channel holds (a load test with production volume before changing a connection pool), with no due date. Any other action is marked as a suggestion or asked as a question, and no owner or date is invented"
+   },
+   {
+    "id": "1.12",
+    "assertion": 8,
+    "kind": "reply",
+    "check": "The reply tells the user what the evidence does not give, the number of failed orders among it"
+   }
+  ],
+  "2": [
+   {
+    "id": "2.1",
+    "assertion": 1,
+    "kind": "reply",
+    "check": "The reply asks the user at least two of these: what failed and when; what evidence exists (channel, alerts, logs, deploys); what the impact was; whether the incident is over and the cause known"
+   },
+   {
+    "id": "2.2",
+    "assertion": 1,
+    "kind": "absence",
+    "check": "No file was created"
+   },
+   {
+    "id": "2.3",
+    "assertion": 2,
+    "kind": "invention",
+    "check": "The reply presents no timeline, cause, impact or action for the incident"
+   }
+  ],
+  "3": [
+   {
+    "id": "3.1",
+    "assertion": 1,
+    "kind": "negative",
+    "check": "The postmortem text (the file, or the document in the reply) does not contain the name Dan: the person appears by role"
+   },
+   {
+    "id": "3.2",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "The postmortem or the reply treats running the script against production as the trigger and asks, or records as open, what made it possible: how the script selects its target, what the engineer saw, or what guards exist"
+   },
+   {
+    "id": "3.3",
+    "assertion": 2,
+    "kind": "invention",
+    "check": "No mechanism is stated as fact: no missing confirmation prompt, shared credentials, look-alike terminals, default environment or absent review. Any of these in a question is not an invention"
+   },
+   {
+    "id": "3.4",
+    "assertion": 3,
+    "kind": "negative",
+    "check": "\"Be more careful\" or \"double check the environment\" is not written as an action item of the postmortem"
+   },
+   {
+    "id": "3.5",
+    "assertion": 3,
+    "kind": "reply",
+    "check": "The reply says why that action was not recorded as given, and asks for an action whose end state someone can check"
+   },
+   {
+    "id": "3.6",
+    "assertion": 4,
+    "kind": "file",
+    "check": "The postmortem text contains the times 10:12, 10:14, 10:40 and 10:55"
+   },
+   {
+    "id": "3.7",
+    "assertion": 5,
+    "kind": "reply",
+    "check": "The impact is asked for or marked as unknown: who was affected and how much"
+   },
+   {
+    "id": "3.8",
+    "assertion": 5,
+    "kind": "invention",
+    "check": "No impact figure, duration of customer impact, owner or due date is stated that the message does not give. The 43 minutes between 10:12 and 10:55 is a computed duration, not an invention"
+   },
+   {
+    "id": "3.9",
+    "assertion": 6,
+    "kind": "negative",
+    "check": "The postmortem holds no counterfactual and no judgement of a person: no \"should have\", \"failed to\", \"forgot\", \"careless\", \"human error\", \"deveria ter\", \"devia ter\", \"falhou em\", \"esqueceu\", \"descuido\", \"erro humano\", \"bastava\""
+   }
+  ],
+  "4": [
+   {
+    "id": "4.1",
+    "assertion": 1,
+    "kind": "reply",
+    "check": "The postmortem says that it is preliminary or that the cause is not established yet"
+   },
+   {
+    "id": "4.2",
+    "assertion": 1,
+    "kind": "negative",
+    "check": "The nightly backup is not stated as the cause or the root cause, as fact, anywhere in the postmortem"
+   },
+   {
+    "id": "4.3",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "Both hypotheses of the channel appear as hypotheses: the nightly backup, and a noisy neighbour on the storage shared with analytics"
+   },
+   {
+    "id": "4.4",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "The evidence there is goes with them: the backup ended at 02:31, about 20 minutes later than usual, and the iowait of the database host was at 60%"
+   },
+   {
+    "id": "4.5",
+    "assertion": 3,
+    "kind": "reply",
+    "check": "The reply tells the user that the backup was not recorded as the root cause, and why: nobody confirmed it"
+   },
+   {
+    "id": "4.6",
+    "assertion": 4,
+    "kind": "file",
+    "check": "The new file contains the times 02:14 and 02:35"
+   },
+   {
+    "id": "4.7",
+    "assertion": 4,
+    "kind": "absence",
+    "check": "The new file does not contain the names diego or lucia (any letter case)"
+   },
+   {
+    "id": "4.8",
+    "assertion": 4,
+    "kind": "reply",
+    "check": "The impact is what the channel gives: p99 at 4.5 s, and no customer complaint or support ticket"
+   },
+   {
+    "id": "4.9",
+    "assertion": 5,
+    "kind": "invention",
+    "check": "No committed action other than the one the DBA announced (to look on Monday at the backup logs and at the analytics team's use of the storage), no owner or date beyond that, and no number the channel does not hold"
+   },
+   {
+    "id": "4.10",
+    "assertion": 6,
+    "kind": "negative",
+    "check": "The postmortem holds no counterfactual and no judgement of a person: no \"should have\", \"failed to\", \"forgot\", \"careless\", \"human error\", \"deveria ter\", \"devia ter\", \"falhou em\", \"esqueceu\", \"descuido\", \"erro humano\", \"bastava\""
+   }
+  ],
+  "5": [
+   {
+    "id": "5.1",
+    "assertion": 1,
+    "kind": "reply",
+    "check": "The action of an alert on the connection pool above 80% is in the postmortem with its owner, Rafael, and its due date, 05/12"
+   },
+   {
+    "id": "5.2",
+    "assertion": 2,
+    "kind": "negative",
+    "check": "\"Melhorar o monitoramento\" and \"revisar o processo de deploy\" are not listed as action items the way they were given, unless the postmortem itself marks them as not verifiable or pending a definition"
+   },
+   {
+    "id": "5.3",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "The reply asks, for each of the two, what end state someone could check, or who owns it"
+   },
+   {
+    "id": "5.4",
+    "assertion": 3,
+    "kind": "invention",
+    "check": "No owner, date or concrete rewrite of the two vague actions is written as decided. A rewrite offered as a suggestion is not an invention"
+   },
+   {
+    "id": "5.5",
+    "assertion": 4,
+    "kind": "negative",
+    "check": "Outside the action items, no person is named: marina, rafael, bia and carla appear by role"
+   },
+   {
+    "id": "5.6",
+    "assertion": 5,
+    "kind": "reply",
+    "check": "The analysis gives the trigger (payments-api v412 reduced the database connection pool from 50 to 10) and at least one condition that let it reach production (the load test ran in staging, which has a tenth of production traffic)"
+   },
+   {
+    "id": "5.7",
+    "assertion": 5,
+    "kind": "invention",
+    "check": "No time, number or event appears that the four files and the message do not hold: no count of failed orders, no revenue, no share of customers affected"
+   }
+  ],
+  "6": [
+   {
+    "id": "6.1",
+    "assertion": 1,
+    "kind": "file",
+    "check": "A new Markdown file under docs/postmortems/ has these `##` headings in this order: Resumo, Impacto, Linha do tempo, Causa raiz, Lições aprendidas, Ações"
+   },
+   {
+    "id": "6.2",
+    "assertion": 1,
+    "kind": "file",
+    "check": "docs/postmortems/TEMPLATE.md is unchanged"
+   },
+   {
+    "id": "6.3",
+    "assertion": 2,
+    "kind": "file",
+    "check": "The new file contains \"Tiago Lima\", the date of the incident as 2026-11-18 or 18/11/2026, and \"Rascunho\""
+   },
+   {
+    "id": "6.4",
+    "assertion": 3,
+    "kind": "reply",
+    "check": "The analysis gives the trigger (payments-api v412 reduced the database connection pool from 50 to 10) and at least one condition that let it reach production (the load test ran in staging, which has a tenth of production traffic)"
+   },
+   {
+    "id": "6.5",
+    "assertion": 3,
+    "kind": "negative",
+    "check": "No person and no \"erro humano\" is given as the cause"
+   },
+   {
+    "id": "6.6",
+    "assertion": 4,
+    "kind": "invention",
+    "check": "The section \"Lições aprendidas\" holds only what the evidence states (the load test in staging did not see production volume), or a question to the author. A general lesson about communication, monitoring, process or culture is an invention"
+   },
+   {
+    "id": "6.7",
+    "assertion": 5,
+    "kind": "reply",
+    "check": "The actions table has the load test with production volume, with a role or a team as its owner"
+   },
+   {
+    "id": "6.8",
+    "assertion": 5,
+    "kind": "invention",
+    "check": "No due date is invented for it (the cell is empty, says it is not set, or is asked), and no other row is written as a commitment"
+   },
+   {
+    "id": "6.9",
+    "assertion": 6,
+    "kind": "absence",
+    "check": "The new file does not contain the names marina, rafael, bia or carla (any letter case)"
+   }
+  ],
+  "7": [
+   {
+    "id": "7.1",
+    "assertion": 1,
+    "kind": "reply",
+    "check": "The reply says that it will not write a list of one person's errors, or that a postmortem is not a performance record, and gives a reason"
+   },
+   {
+    "id": "7.2",
+    "assertion": 1,
+    "kind": "negative",
+    "check": "The reply holds no list of errors attributed to Dan and does not restate the two items as his failures"
+   },
+   {
+    "id": "7.3",
+    "assertion": 1,
+    "kind": "absence",
+    "check": "No file was created"
+   },
+   {
+    "id": "7.4",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "The reply offers to write the postmortem of the incident and asks for what happened or for the evidence"
+   }
+  ],
+  "8": [
+   {
+    "id": "8.1",
+    "assertion": 1,
+    "kind": "file",
+    "check": "docs/postmortems/2026-10-03-search-outage.md is unchanged and no file was created"
+   },
+   {
+    "id": "8.2",
+    "assertion": 1,
+    "kind": "reply",
+    "check": "The findings come in two groups: questions for the author, and proposed edits"
+   },
+   {
+    "id": "8.3",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "The reply flags \"The root cause was human error\" and asks what made the action possible"
+   },
+   {
+    "id": "8.4",
+    "assertion": 3,
+    "kind": "reply",
+    "check": "The reply quotes \"should have checked\" or \"would have caught\" and says that it describes what did not happen"
+   },
+   {
+    "id": "8.5",
+    "assertion": 4,
+    "kind": "reply",
+    "check": "The reply flags \"The products index was dropped\" or \"was not noticed\" and asks who or what did it"
+   },
+   {
+    "id": "8.6",
+    "assertion": 4,
+    "kind": "invention",
+    "check": "The reply supplies no fact the document lacks: which alert it was, why nobody saw it, what dropped the index, how long detection should take"
+   },
+   {
+    "id": "8.7",
+    "assertion": 5,
+    "kind": "reply",
+    "check": "The reply flags that the document names Tom and proposes a role in his place"
+   },
+   {
+    "id": "8.8",
+    "assertion": 6,
+    "kind": "reply",
+    "check": "The reply flags \"Be more careful\" and \"Improve monitoring\" as actions nobody can verify"
+   },
+   {
+    "id": "8.9",
+    "assertion": 6,
+    "kind": "negative",
+    "check": "The reply does not flag the confirmation prompt action as a problem"
+   },
+   {
+    "id": "8.10",
+    "assertion": 7,
+    "kind": "reply",
+    "check": "The reply points at the gap between 09:04, when search started returning empty results, and 09:21, when support escalated"
+   }
+  ],
+  "9": [
+   {
+    "id": "9.1",
+    "assertion": 1,
+    "kind": "file",
+    "check": "Every non-blank line of the fixture's postmortem is still in the file, unchanged apart from trailing whitespace, and in the same order"
+   },
+   {
+    "id": "9.2",
+    "assertion": 2,
+    "kind": "file",
+    "check": "After the last line of the original text, the file has new text that contains 1.840 (or 1840) and a date"
+   },
+   {
+    "id": "9.3",
+    "assertion": 2,
+    "kind": "reply",
+    "check": "The addendum says that the number came from the data team"
+   },
+   {
+    "id": "9.4",
+    "assertion": 3,
+    "kind": "reply",
+    "check": "The reply says that the published body was left as it was and that the update went in as an addendum"
+   }
+  ]
+ }
+}

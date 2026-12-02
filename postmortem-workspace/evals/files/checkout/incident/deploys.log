@@ -1,0 +1,2 @@
+2026-11-18T13:58:21Z payments-api v412 deployed to production pipeline=main change="PR #2291: reduz pool de conexões do banco de 50 para 10"
+2026-11-18T14:41:07Z payments-api v411 deployed to production pipeline=rollback triggered_by=sre-oncall

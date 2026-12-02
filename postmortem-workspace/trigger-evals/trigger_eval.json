@@ -1,0 +1,102 @@
+[
+  {
+    "query": "escreve o postmortem do incidente de ontem: o checkout devolveu erro das 14:02 às 14:52 UTC depois do deploy da payments-api v412, que baixou o pool de conexões de 50 pra 10. o plantão fez rollback às 14:41. 112 tickets no suporte.",
+    "should_trigger": true,
+    "note": "names the document, facts in the message"
+  },
+  {
+    "query": "write the incident review for last night's API latency spike. channel export:\n\n[02:14] alertmanager: ApiLatencyHigh, p99 above 2s for 5 min\n[02:17] oncall: ack, p99 at 4.5s, error rate normal\n[02:25] oncall: iowait on the db host at 60%\n[02:35] alertmanager: resolved\n[02:37] oncall: recovered by itself, I changed nothing",
+    "should_trigger": true,
+    "note": "incident review, evidence pasted"
+  },
+  {
+    "query": "preciso do RCA da queda do banco de terça, o cliente pediu até sexta. o que eu tenho: às 10:12 rodaram uma migração em produção, 10:14 a tabela de pedidos travou, 10:40 mataram a migração, 10:55 voltou.",
+    "should_trigger": true,
+    "note": "RCA, never says postmortem"
+  },
+  {
+    "query": "review this postmortem before I send it:\n\n## Root cause\nHuman error. The engineer should have checked the cluster before running the script.\n\n## Action items\n- Be more careful.\n- Improve monitoring.",
+    "should_trigger": true,
+    "note": "review of a pasted postmortem"
+  },
+  {
+    "query": "a gente teve um incidente ontem: a fila de emails travou por 3 horas porque o worker ficou sem memória depois de um anexo de 2 GB. documenta o que aconteceu e o que a gente vai fazer pra não repetir.",
+    "should_trigger": true,
+    "note": "never names the document"
+  },
+  {
+    "query": "turn this Slack thread into a blameless postmortem:\n\n[09:02] ana: search is returning empty results\n[09:21] support: escalating, 40 tickets\n[09:30] tom: I ran cleanup_indices.sh against prod by mistake\n[09:49] tom: index rebuilt, search is back",
+    "should_trigger": true,
+    "note": "thread into a postmortem"
+  },
+  {
+    "query": "atualiza o postmortem do checkout de 18/11: o time de dados fechou em 1.840 pedidos que falharam. ele já foi publicado semana passada.",
+    "should_trigger": true,
+    "note": "update of a published postmortem"
+  },
+  {
+    "query": "write up what happened during Saturday's outage for the engineering all-hands, with the timeline and the action items. the load balancer certificate expired at 03:00, pages went to a rotation nobody was on, a customer told us at 07:40, we renewed it at 08:05.",
+    "should_trigger": true,
+    "note": "write-up of an outage"
+  },
+  {
+    "query": "faz a análise pós-incidente do vazamento de memória que derrubou os workers de exportação no domingo. os workers reiniciaram 14 vezes entre 16:00 e 19:30 e 230 exportações falharam.",
+    "should_trigger": true,
+    "note": "análise pós-incidente"
+  },
+  {
+    "query": "our postmortem says the root cause was human error and leadership pushed back on it. can you fix that section?\n\n## Root cause\nThe on-call engineer restarted the wrong service. This was human error.",
+    "should_trigger": true,
+    "note": "fix a section of a postmortem"
+  },
+  {
+    "query": "write a runbook for the CheckoutErrorRateHigh alert, the on-call never knows what to do when it fires",
+    "should_trigger": false,
+    "note": "a runbook is technical-writing"
+  },
+  {
+    "query": "depois do incidente a gente decidiu que toda mudança de config passa por canary antes de ir pra 100%. registra essa decisão",
+    "should_trigger": false,
+    "note": "a decision already made is an ADR"
+  },
+  {
+    "query": "write an email to our customers apologizing for yesterday's checkout outage, 50 minutes, payments failed, it's fixed",
+    "should_trigger": false,
+    "note": "a message for someone else is explain"
+  },
+  {
+    "query": "what is a blameless postmortem? how is it different from an RCA?",
+    "should_trigger": false,
+    "note": "a question about the concept"
+  },
+  {
+    "query": "o checkout tá fora AGORA, me ajuda a debugar: o log da payments-api tá cheio de connection pool exhausted",
+    "should_trigger": false,
+    "note": "an incident in progress is debugging"
+  },
+  {
+    "query": "write a design doc for moving payments-api to a canary deploy pipeline, we're still deciding between Argo Rollouts and Flagger",
+    "should_trigger": false,
+    "note": "design doc"
+  },
+  {
+    "query": "desenha um diagrama de sequência do que acontece quando um pagamento falha: app, API de pedidos, gateway, fila",
+    "should_trigger": false,
+    "note": "sequence diagram"
+  },
+  {
+    "query": "set up an on-call rotation for the payments team in our pager config, 5 people, weekly handoff on mondays",
+    "should_trigger": false,
+    "note": "configuration work"
+  },
+  {
+    "query": "resume as notas da retro da sprint passada em ações, tá aqui:\n\n- deploy de sexta atrasou\n- muita reunião\n- onboarding da Lia foi bom",
+    "should_trigger": false,
+    "note": "a sprint retro is not an incident"
+  },
+  {
+    "query": "write the status page update: checkout is degraded, we're investigating, next update in 30 minutes",
+    "should_trigger": false,
+    "note": "a status update during the incident"
+  }
+]

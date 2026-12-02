@@ -39,6 +39,11 @@
       "description": "Write, revise, and review technical documents (README, how-to, tutorial, reference, runbook, release notes, PR description) in the active voice: every verb has a named actor, looked up in the code and never guessed"
     },
     {
+      "name": "postmortem",
+      "source": "./postmortem",
+      "description": "Write, review, and update blameless postmortems: a timeline where every entry names its source, people by role, a cause stated only with evidence, no \"should have\", and action items with an owner and an end state someone can check"
+    },
+    {
       "name": "explain",
       "source": "./explain",
       "description": "Explain a topic to one specific reader and write clear messages, emails, and replies, choosing the device by the reader's situation: a worked example, a mapped analogy with its limit, a wrong idea named and corrected, the request first"

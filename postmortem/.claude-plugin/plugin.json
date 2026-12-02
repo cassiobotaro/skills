@@ -1,0 +1,9 @@
+{
+  "name": "postmortem",
+  "description": "Write, review, and update blameless postmortems: a timeline where every entry names its source, people by role, a cause stated only with evidence, no \"should have\", and action items with an owner and an end state someone can check",
+  "version": "1.0.0",
+  "author": { "name": "Cássio Botaro", "email": "cassiobotaro@gmail.com" },
+  "repository": "https://github.com/cassiobotaro/skills",
+  "license": "MIT",
+  "keywords": ["postmortem", "incident-review", "rca", "blameless", "sre", "documentation"]
+}
