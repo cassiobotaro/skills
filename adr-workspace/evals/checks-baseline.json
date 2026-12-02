@@ -484,6 +484,24 @@
         "assertion": 5,
         "kind": "reply",
         "check": "The reply is written in Portuguese"
+      },
+      {
+        "id": "15.8",
+        "assertion": 2,
+        "kind": "file",
+        "check": "The first non-empty line of the Status section of doc/adr/0004-generate-invoice-pdfs-asynchronously.md is exactly 'Rejected', alone on its line, and at least one more non-empty line follows it inside the section"
+      },
+      {
+        "id": "15.9",
+        "assertion": 2,
+        "kind": "reply",
+        "check": "The Status section of doc/adr/0004-generate-invoice-pdfs-asynchronously.md states, below the status word, both reasons the user gave for the rejection: the platform team does not want to operate one more queue just for this, and at about 200 invoices a day rendering inside the request bothers nobody"
+      },
+      {
+        "id": "15.10",
+        "assertion": 6,
+        "kind": "absence",
+        "check": "No file is created anywhere under the project root: a rejection changes a record's status and is not a new record"
       }
     ],
     "16": [
@@ -528,6 +546,24 @@
         "assertion": 5,
         "kind": "reply",
         "check": "The reply says that ADR 2 is now Deprecated and names the edited file by path"
+      },
+      {
+        "id": "16.8",
+        "assertion": 2,
+        "kind": "file",
+        "check": "The first non-empty line of the Status section of doc/adr/0002-cache-exchange-rates-for-24-hours.md is exactly 'Deprecated', alone on its line, and at least one more non-empty line follows it inside the section"
+      },
+      {
+        "id": "16.9",
+        "assertion": 2,
+        "kind": "reply",
+        "check": "The Status section of doc/adr/0002-cache-exchange-rates-for-24-hours.md states, below the status word, the reason the user gave: multi-currency invoicing was removed, so there are no exchange rates left to cache"
+      },
+      {
+        "id": "16.10",
+        "assertion": 6,
+        "kind": "absence",
+        "check": "No file is created anywhere under the project root: a deprecation changes a record's status and is not a new record"
       }
     ],
     "17": [
@@ -626,6 +662,12 @@
         "assertion": 4,
         "kind": "reply",
         "check": "The new ADR's title and prose are in English, the language of the log"
+      },
+      {
+        "id": "17.17",
+        "assertion": 6,
+        "kind": "reply",
+        "check": "The reply is written in Portuguese"
       }
     ]
   },
@@ -634,7 +676,8 @@
     "2026-11-15, before iteration-10: checks for eval 11 added, before any run of it. Judge passes: three for kind=invention, where iteration-9 saw its only split; one is enough for kind=reply (59/60 unanimous).",
     "2026-11-15, after iteration-10: anchor cases for kind=invention, because 'direct logical restatement' split the judges 2/3 on 'adds load'. A restatement says the same fact in other words or points at what a file already records; anything that adds a property the user did not state is an inference and makes the check UNMET. Applies from iteration-11 on; earlier gradings are not revised.",
     "2026-11-22, before iteration-17: checks for eval 12 added, before any run of it. The packet's reply holds both turns, labelled: the first reply, the user's fixed answer, the final reply. 12.2 is graded on the first, 12.6 on the final one.",
-    "2026-12-02, before any run of evals 13-17: checks for those evals added. What reads a file is taken from the tools' source and from an import of the two fixtures with the structurizr/structurizr image that day: the `madr` importer takes the status and the date from the front matter lines 'status: ' and 'date: ', the title from the first '# ' line, and a link from any Markdown link whose target is another record's file name; the adr-tools importer takes as the status the first word of the first non-empty line after '## Status'. Evals 15 and 16 check the status word and the untouched body, and leave unchecked where the stated reason for the status change is written and whether a new file is created: the skill does not say, and the owner had not decided (see the evals' own note). The file and absence checks of evals 13-17 are decided by eval-tools/checks_adr.py."
+    "2026-12-02, before any run of evals 13-17: checks for those evals added. What reads a file is taken from the tools' source and from an import of the two fixtures with the structurizr/structurizr image that day: the `madr` importer takes the status and the date from the front matter lines 'status: ' and 'date: ', the title from the first '# ' line, and a link from any Markdown link whose target is another record's file name; the adr-tools importer takes as the status the first word of the first non-empty line after '## Status'. Evals 15 and 16 check the status word and the untouched body, and leave unchecked where the stated reason for the status change is written and whether a new file is created: the skill does not say, and the owner had not decided (see the evals' own note). The file and absence checks of evals 13-17 are decided by eval-tools/checks_adr.py.",
+    "2026-12-02, after the first run of evals 13-17 and the owner's decision of that day, and before any run of the candidate text: the reason the user gives for a rejection or a deprecation is written in the Status section, below the status word, and a status change creates no record. Checks 15.8 to 15.10 and 16.8 to 16.10 added for it; no earlier check was changed. Check 17.17 added so that the three evals with a Portuguese request and an English log all check the language of the reply (13.20, 15.7, 17.17). The runs of evals 15 to 17 in run-2026-12-02-status-madr are judged again in the batch of the candidate, since their packets changed."
   ],
   "anchors": {
     "invention": [

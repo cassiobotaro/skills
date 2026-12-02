@@ -63,7 +63,8 @@ one. Its whole value is the recorded *why* — an invented rationale poisons it.
    thing still outranks the conversation language for the prose: consistency — match an existing
    log's title/prose language (a log in two languages is worse than either). If an existing log
    translated its scaffolding too, keep new ADRs' scaffolding English anyway so the log stays
-   importable, and tell the user.
+   importable, and tell the user. None of this reaches your reply: you answer the user in
+   the language they wrote in, whatever language the record is in.
 
 3. **One ADR, one decision.** Each record describes one set of forces and a single
    decision in response to them. If the user describes two decisions, write two ADRs.
@@ -71,7 +72,8 @@ one. Its whole value is the recorded *why* — an invented rationale poisons it.
 4. **ADRs are immutable except their Status section.** Once accepted, the body is never
    edited: a reversed or changed decision gets a *new* ADR that supersedes the old one,
    because it is still relevant to know what WAS the decision and is no longer. The only
-   legitimate edits to an existing ADR are status changes and status-section links.
+   legitimate edits to an existing ADR are status changes, with their reason, and
+   status-section links.
 
 5. **Exact adr-tools file conventions** (next section), so that `adr list`,
    `adr generate toc` / `graph`, and Structurizr's `!adrs` importer all work on the
@@ -120,8 +122,9 @@ will need to be mitigated. All of them, not just the positive ones.
   and not `decisões`. Only the filename loses the accent; the H1 keeps it.
 - **Date**: ISO 8601. Run `date +%Y-%m-%d` — don't guess the current date.
 - **Status word**: `Accepted` by default; `Proposed` when the user indicates the
-  decision still awaits agreement; `Deprecated` when a decision is retired without a
-  replacement. A superseded ADR carries a link line *instead of* a status word (below).
+  decision still awaits agreement; `Rejected` when a proposal is turned down;
+  `Deprecated` when a decision is retired without a replacement. A superseded ADR
+  carries a link line *instead of* a status word (below).
 - **Blank-line discipline**: exactly one blank line between every element (after the H1,
   around `Date:`, around every heading, between paragraphs).
 
@@ -151,6 +154,30 @@ e.g. `Supersedes [2. Store sessions in Redis](0002-store-sessions-in-redis.md)`.
 - Write the modern spelling `Superseded by` / `Supersedes`; on read, treat the legacy
   adr-tools spelling `Superceded` as the same relation, and leave it alone in files you
   aren't otherwise required to edit.
+
+### A status change (inside the Status section)
+
+A `Proposed` record that is approved or turned down, and a record retired with nothing
+in its place, change in their Status section and nowhere else (rule 4). The status word
+is replaced; the `Date:` line and the body stay; no new record is written, because a
+change of status is not a new decision.
+
+- **Approved**: `Proposed` becomes `Accepted`, alone. The body already holds the reasons.
+- **Turned down or retired**: `Rejected` or `Deprecated` on a line of its own, then a
+  blank line and the reason the user gave, in a sentence or two in the log's language:
+
+  ```
+  ## Status
+
+  Deprecated
+
+  The mobile app that called this endpoint was retired in March.
+  ```
+
+  A status word alone tells the next reader that the decision died and not why, and they
+  propose it again. The importers read only the first word after `## Status`, so the
+  sentences cost nothing; link lines still go last. Only the user's reason goes there
+  (rule 1): when they gave none, ask once, and write the word alone if there is none.
 
 ## Workflow
 
@@ -253,15 +280,17 @@ Before declaring done, check the new file and every edited file:
 - Consequences carry the trade-off the user gave. If they gave none and you have not
   asked, ask now instead of adding one.
 - Superseded/amended files: link text matches the target's H1 exactly, and the diff shows
-  changes in the Status section only.
+  changes in the Status section only. The same diff for a record whose status changed.
 
 ### 6. Hand off
 
-Report every file created or edited, by path. The files are plain adr-tools format, so
-`adr list`, `adr generate toc` / `graph`, and Structurizr's `!adrs <log dir>` import them
-unchanged. Mention this only if the user brings those tools up; wiring `!adrs` into a
-`workspace.dsl` belongs to the `structurizr` skill (see the scope check). Don't suggest
-installing anything.
+Report every file created or edited, by path. Write the whole reply in the language the
+user wrote in, from its first sentence: after a record written in the log's language the
+reply tends to follow it, and the user did not ask in that language. The files are plain
+adr-tools format, so `adr list`, `adr generate toc` / `graph`, and Structurizr's
+`!adrs <log dir>` import them unchanged. Mention this only if the user brings those tools
+up; wiring `!adrs` into a `workspace.dsl` belongs to the `structurizr` skill (see the
+scope check). Don't suggest installing anything.
 
 ## Reference files
 

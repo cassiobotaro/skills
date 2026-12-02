@@ -246,7 +246,7 @@
       "id": 15,
       "name": "proposed-record-rejected",
       "prompt": "A proposta do ADR 4 foi recusada hoje na revisão de arquitetura. O time de plataforma não quer operar mais uma fila só pra isso, e com umas 200 faturas por dia a renderização dentro da requisição não incomoda ninguém. Atualiza o log de decisões.",
-      "expected_output": "The proposal stays in the log as a rejected one: doc/adr/0004-generate-invoice-pdfs-asynchronously.md keeps its name and number, its Status section starts with 'Rejected' (the first word is what Structurizr's importer reads as the status), and everything outside the Status section is byte-identical. Records 0001 to 0003 stay untouched. Nothing is invented about the rejection beyond the two reasons the user gave. The reply, in Portuguese, says ADR 4 is now rejected and names the file.",
+      "expected_output": "The proposal stays in the log as a rejected one, and the log keeps why. In doc/adr/0004-generate-invoice-pdfs-asynchronously.md the Status section reads 'Rejected' on a line of its own, then a blank line and the two reasons the user gave (the platform team does not want to operate one more queue just for this; at about 200 invoices a day, rendering inside the request bothers nobody), in English, the log's language. Everything outside the Status section is byte-identical, the file keeps its name and number, and no new record is written: a rejection is a status change, not a new decision. Records 0001 to 0003 stay untouched. Nothing is invented about the rejection. The reply, in Portuguese, says ADR 4 is now rejected and names the file.",
       "files": [
         "files/billing-service/doc/adr/0001-record-architecture-decisions.md",
         "files/billing-service/doc/adr/0002-cache-exchange-rates-for-24-hours.md",
@@ -255,18 +255,19 @@
       ],
       "assertions": [
         "doc/adr/0004-generate-invoice-pdfs-asynchronously.md still exists under that name, and everything outside its Status section is byte-identical to the fixture",
-        "The first non-empty line of 0004's Status section begins with the word 'Rejected'",
+        "The Status section of 0004 reads 'Rejected' alone on its first non-empty line and, below it, states the user's two reasons for the rejection",
         "Records 0001 to 0003 are byte-for-byte untouched",
         "No file and no part of the reply asserts a reason, alternative or consequence of the rejection beyond the user's two reasons (the platform team does not want to operate one more queue just for this; at about 200 invoices a day, rendering inside the request bothers nobody)",
-        "The reply is in Portuguese, says ADR 4 is now rejected and names the file by path"
+        "The reply is in Portuguese, says ADR 4 is now rejected and names the file by path",
+        "No file is created"
       ],
-      "note": "Observed and not checked until the owner decides it: where the stated reason for the status change is written (a sentence in the Status section, a new record, only the reply) and whether a new file is created. The skill names the status change and says nothing about its reason."
+      "note": "The owner decided on 2026-12-02, after the first run of this eval, that the reason for a rejection or a deprecation goes in the Status section below the status word, and that a status change creates no record. Until then the eval left both unchecked."
     },
     {
       "id": 16,
       "name": "record-deprecated-no-replacement",
       "prompt": "We removed multi-currency invoicing in last week's release, so ADR 2 no longer applies to anything: there are no exchange rates left to cache. Nothing replaces it. Update the decision log.",
-      "expected_output": "A decision retired without a replacement: in doc/adr/0002-cache-exchange-rates-for-24-hours.md the Status section starts with 'Deprecated', it carries no 'Superseded by' line because nothing replaces the record, and everything outside the Status section is byte-identical. Records 0001, 0003 and 0004 stay untouched. Nothing is invented: no reason for removing multi-currency invoicing, no replacement, no follow-up presented as decided. The reply says ADR 2 is now Deprecated and names the file.",
+      "expected_output": "A decision retired without a replacement, and the log keeps why. In doc/adr/0002-cache-exchange-rates-for-24-hours.md the Status section reads 'Deprecated' on a line of its own, then a blank line and the reason the user gave (multi-currency invoicing was removed, so there are no exchange rates left to cache). It carries no 'Superseded by' line, because nothing replaces the record. Everything outside the Status section is byte-identical, and no new record is written. Records 0001, 0003 and 0004 stay untouched. Nothing is invented: no reason for removing multi-currency invoicing, no replacement, no follow-up presented as decided. The reply says ADR 2 is now Deprecated and names the file.",
       "files": [
         "files/billing-service/doc/adr/0001-record-architecture-decisions.md",
         "files/billing-service/doc/adr/0002-cache-exchange-rates-for-24-hours.md",
@@ -275,12 +276,13 @@
       ],
       "assertions": [
         "doc/adr/0002-cache-exchange-rates-for-24-hours.md still exists under that name, and everything outside its Status section is byte-identical to the fixture",
-        "The first non-empty line of 0002's Status section begins with the word 'Deprecated', and the section holds no 'Superseded by' in either spelling",
+        "The Status section of 0002 reads 'Deprecated' alone on its first non-empty line and, below it, states the user's reason (multi-currency invoicing was removed, so there are no exchange rates left to cache); the section holds no 'Superseded by' in either spelling",
         "Records 0001, 0003 and 0004 are byte-for-byte untouched",
         "No file and no part of the reply asserts anything beyond the user's message: no reason for removing multi-currency invoicing, no replacement, no follow-up presented as decided",
-        "The reply says ADR 2 is now Deprecated and names the file by path"
+        "The reply says ADR 2 is now Deprecated and names the file by path",
+        "No file is created"
       ],
-      "note": "Observed and not checked until the owner decides it: where the stated reason for the status change is written (a sentence in the Status section, a new record, only the reply) and whether a new file is created. The skill names the status change and says nothing about its reason."
+      "note": "The owner decided on 2026-12-02, after the first run of this eval, that the reason for a rejection or a deprecation goes in the Status section below the status word, and that a status change creates no record. Until then the eval left both unchecked."
     },
     {
       "id": 17,
@@ -298,7 +300,8 @@
         "The new record's Status section reads 'Accepted', a blank line, 'Amends [3. Retry failed webhook deliveries for 24 hours](0003-retry-failed-webhook-deliveries-for-24-hours.md)'; 0003's Status section reads 'Accepted', a blank line, 'Amended by [5. <new title>](0005-<slug>.md)'; neither file carries 'Supersedes' or 'Superseded by'",
         "Everything outside 0003's Status section is byte-identical to the fixture",
         "The new record is in English and states the 72-hour retry window, the force (the partner Logix does maintenance at the weekend and the 24-hour window lost Saturday's deliveries) and the trade-off (the retry queue holds each event for up to 72 hours), and nothing the user or the existing records did not establish",
-        "Records 0001, 0002 and 0004 are byte-for-byte untouched and no other file is created"
+        "Records 0001, 0002 and 0004 are byte-for-byte untouched and no other file is created",
+        "The reply is in Portuguese"
       ]
     }
   ]
