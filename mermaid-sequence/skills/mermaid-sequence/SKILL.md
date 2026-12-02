@@ -77,7 +77,9 @@ and the payload field in the note — an invented one sends them down the wrong 
    `Accept`, charsets, `User-Agent` — they look too obvious to be wrong, which is
    exactly why they slip past rule 1. A reader debugging a 415 against a partner API
    that actually wants `application/vnd.api+json` pays for the guess. If the user or
-   the code didn't state the header, leave it out.
+   the code didn't state the header, leave it out. The same holds for what a framework
+   does by itself: a status code the code never writes, such as the validation error a
+   web framework returns for a bad body, is not in the code you read.
 
 5. **Validate before declaring done** (step 5), locally and in a fixed order; when no
    validator is available, say so explicitly. Never imply a diagram was checked when it

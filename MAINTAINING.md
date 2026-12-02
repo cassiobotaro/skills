@@ -73,6 +73,7 @@ Do not undo:
 
 - Validation is local-only and ordered: mermaid-cli Docker image → local `mmdc` → "delivered, not validated, here is the Docker command". mermaid.live renders remotely, so for diagrams with internal detail it is the user's call.
 - `references/syntax.md` is always read (version portability and escaping gotchas).
+- What a framework does by itself is not in the code that was read (1.3.1, rule 4). In eval 2 both arms drew `422 Unprocessable Entity` for an invalid body, FastAPI's default, which none of the four files writes (check 2.6, 0/2 with 1.3.0). With the sentence no diagram drew it in 4/4, each reply said it was left out and why, and the eval read 32/32; one run each of evals 0 and 6 read as before (claude-opus-5-5, 2026-12-02, `run-2026-12-02-no-422` and `-422-smoke`, not committed).
 
 Measured: invoked first in 6/6 sessions with the code in the project, 6/6 with the flow in the message, 0/6 on a flowchart (`mermaid-sequence-workspace/trigger-evals/in-project-2026-11-23/`).
 
@@ -80,7 +81,7 @@ With and without the skill (claude-opus-5-5, 2026-11-30, the 7 evals, two runs e
 
 Editing an existing diagram needs no rule of its own (claude-opus-5-5, 2026-12-01, `mermaid-sequence-workspace/run-2026-12-01-edit-current`, not committed). Eval 7 inserts two messages into a diagram with `autonumber` whose prose cites steps by number, and its request names only the diagram. With 1.3.0, four runs met the 10 checks every time (40/40): the existing lines of the block stayed as they were, the step numbers in the prose moved to the new numbering, and the reply said so. Without the skill, two runs met 18/20 and missed only the render in the session. No text was added to the skill; the eval stays as the guard for the "edit" of the description, outside the smoke list.
 
-Open (run of 2026-11-30): in eval 2 both arms draw `422 Unprocessable Entity` for an invalid body, which is FastAPI's default and is in none of the four files (check 2.6, 0/2 and 0/2). In eval 3 the introductions run to three or four sentences where step 4 asks for one line (check 3.5, 0/2 and 0/2; the check allows two). The harness keeps a session inside the project, so two with-skill sessions left `d.mmd` and `d.svg` there.
+Open (run of 2026-11-30; the `422` it also showed in eval 2 is fixed in 1.3.1, see above): in eval 3 the introductions run to three or four sentences where step 4 asks for one line (check 3.5, 0/2 and 0/2; the check allows two). The harness keeps a session inside the project, so two with-skill sessions left `d.mmd` and `d.svg` there.
 
 ## unslop
 
