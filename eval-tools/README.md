@@ -59,8 +59,9 @@ change a skill to fix a behavior seen only on a model the author does not use.
    directory (`{"<run key>": {"<check id>": true}}`); without it they are reported as not
    scored. `checks_structurizr_mermaid.py` and `checks_postmortem.py` write it for those three
    skills, before `judge.py table`; the first needs Docker, because it validates every
-   workspace and renders every diagram itself. The scripts of the other skills are in the
-   archive tag, next to the iteration that used them.
+   workspace and renders every diagram itself. `checks_adr.py` writes it for adr evals 13 to
+   17. The scripts of the other skills, and of adr evals 1 to 12, are in the archive tag,
+   next to the iteration that used them.
 3. **Trigger check, only when the description changes**: `run_trigger_eval.py --routine` on
    the current text and on the candidate, the same day.
 

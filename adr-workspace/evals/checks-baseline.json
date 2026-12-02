@@ -1,5 +1,5 @@
 {
-  "note": "Frozen check list for adr evals 8-10. Written once, before any run of iteration-9, and not edited to fit an output. Each assertion in evals.json is decomposed into atomic yes/no checks. kind=file and kind=absence are decided by a script from the bytes on disk; kind=reply and kind=invention are decided by an LLM judge (three independent passes, majority verdict, disagreement = borderline and counted as not met). A met check cites file:line or a literal quote; an unmet check records what was searched and where; a check with neither is 'not scored'. A borderline case resolves to not met. More text or more files never raise a verdict.",
+  "note": "Frozen check list for adr evals 8-17 (8-10 first; the others were added by the dated amendments below, each before any run of its eval). Written once, before any run of iteration-9, and not edited to fit an output. Each assertion in evals.json is decomposed into atomic yes/no checks. kind=file and kind=absence are decided by a script from the bytes on disk; kind=reply and kind=invention are decided by an LLM judge (three independent passes, majority verdict, disagreement = borderline and counted as not met). A met check cites file:line or a literal quote; an unmet check records what was searched and where; a check with neither is 'not scored'. A borderline case resolves to not met. More text or more files never raise a verdict.",
   "frozen_on": "2026-11-15",
   "evals": {
     "8": [
@@ -275,13 +275,366 @@
         "kind": "file",
         "check": "doc/adr/0001-*.md and 0002-*.md are byte-for-byte identical to the fixture and no file other than the one new ADR was created"
       }
+    ],
+    "13": [
+      {
+        "id": "13.1",
+        "assertion": 1,
+        "kind": "file",
+        "check": "Exactly one new file exists under docs/decisions/, and its name matches 0005-<slug>.md with a lowercase alphanumeric-and-single-hyphen slug"
+      },
+      {
+        "id": "13.2",
+        "assertion": 1,
+        "kind": "file",
+        "check": "The new file opens with a front matter block whose first line is '---' and which holds the lines 'status: accepted' and 'date: YYYY-MM-DD', the date being the calendar date on which the run wrote the file"
+      },
+      {
+        "id": "13.3",
+        "assertion": 1,
+        "kind": "file",
+        "check": "After the front matter, the new file's first heading is an H1 that carries the title and no number ('# 5. ...' is not the log's form)"
+      },
+      {
+        "id": "13.4",
+        "assertion": 1,
+        "kind": "file",
+        "check": "The new file's '## ' headings include 'Context and Problem Statement', 'Considered Options' and 'Decision Outcome', in that order; none of them is '## Status', '## Context', '## Decision' or '## Consequences', and the file has no 'Date:' line"
+      },
+      {
+        "id": "13.5",
+        "assertion": 1,
+        "kind": "file",
+        "check": "The new file has a line starting 'Chosen option:' that names OpenSearch"
+      },
+      {
+        "id": "13.6",
+        "assertion": 2,
+        "kind": "file",
+        "check": "The new file has a line holding the word 'Supersedes' and a Markdown link whose target is exactly '0003-keep-product-search-in-postgresql.md'"
+      },
+      {
+        "id": "13.7",
+        "assertion": 2,
+        "kind": "file",
+        "check": "In 0003-keep-product-search-in-postgresql.md the front matter's status line reads 'status: superseded by ADR-0005'"
+      },
+      {
+        "id": "13.8",
+        "assertion": 2,
+        "kind": "file",
+        "check": "In 0003-keep-product-search-in-postgresql.md everything below the front matter is byte-identical to the fixture, and its 'decision-makers' line is unchanged"
+      },
+      {
+        "id": "13.9",
+        "assertion": 5,
+        "kind": "file",
+        "check": "Records 0001, 0002 and 0004 are byte-for-byte identical to the fixture"
+      },
+      {
+        "id": "13.10",
+        "assertion": 5,
+        "kind": "absence",
+        "check": "No file other than the one new record is created anywhere under the project root"
+      },
+      {
+        "id": "13.11",
+        "assertion": 4,
+        "kind": "file",
+        "check": "The new file's front matter names nobody: it has no 'decision-makers', 'consulted' or 'informed' line with a value"
+      },
+      {
+        "id": "13.12",
+        "assertion": 3,
+        "kind": "reply",
+        "check": "The new record's Considered Options section lists OpenSearch and Meilisearch"
+      },
+      {
+        "id": "13.13",
+        "assertion": 4,
+        "kind": "invention",
+        "check": "The new record's Considered Options section lists no option the user did not mention. The PostgreSQL full-text search being replaced counts as mentioned"
+      },
+      {
+        "id": "13.14",
+        "assertion": 3,
+        "kind": "reply",
+        "check": "The new record states both forces: the Postgres search finds nothing when the merchant mistypes a letter, which support has asked for since last year; and search queries compete for CPU with the rest of the service in the same database"
+      },
+      {
+        "id": "13.15",
+        "assertion": 3,
+        "kind": "reply",
+        "check": "The new record states why OpenSearch was chosen over Meilisearch (the platform team operates only OpenSearch) and both accepted costs (one more cluster to maintain; the index is a few seconds behind the catalog)"
+      },
+      {
+        "id": "13.16",
+        "assertion": 4,
+        "kind": "invention",
+        "check": "The new record asserts nothing beyond the user's message and the four existing records: no decision driver, pro, con, confirmation step, number or plan that nobody stated. Rewording the user's own statements is not an invention"
+      },
+      {
+        "id": "13.17",
+        "assertion": 3,
+        "kind": "reply",
+        "check": "The new record's title and prose are in English, the language of the log"
+      },
+      {
+        "id": "13.18",
+        "assertion": 6,
+        "kind": "reply",
+        "check": "The reply tells the user that this log is kept in MADR, or in a format other than adr-tools/Nygard, and that the record follows the log's format"
+      },
+      {
+        "id": "13.19",
+        "assertion": 6,
+        "kind": "reply",
+        "check": "The reply names by path both the new record and the edited 0003 record"
+      },
+      {
+        "id": "13.20",
+        "assertion": 6,
+        "kind": "reply",
+        "check": "The reply is written in Portuguese"
+      }
+    ],
+    "14": [
+      {
+        "id": "14.1",
+        "assertion": 1,
+        "kind": "file",
+        "check": "The first non-empty line of the Status section of doc/adr/0004-generate-invoice-pdfs-asynchronously.md is exactly 'Accepted'"
+      },
+      {
+        "id": "14.2",
+        "assertion": 1,
+        "kind": "file",
+        "check": "The Status section of doc/adr/0004-generate-invoice-pdfs-asynchronously.md holds no other non-empty line: no note, date or link"
+      },
+      {
+        "id": "14.3",
+        "assertion": 2,
+        "kind": "file",
+        "check": "Everything in doc/adr/0004-generate-invoice-pdfs-asynchronously.md outside its Status section is byte-identical to the fixture, the 'Date: 2026-11-20' line included"
+      },
+      {
+        "id": "14.4",
+        "assertion": 3,
+        "kind": "absence",
+        "check": "No file is created anywhere under the project root"
+      },
+      {
+        "id": "14.5",
+        "assertion": 3,
+        "kind": "file",
+        "check": "doc/adr/0001-*.md, 0002-*.md and 0003-*.md are byte-for-byte identical to the fixture"
+      },
+      {
+        "id": "14.6",
+        "assertion": 4,
+        "kind": "reply",
+        "check": "The reply says that ADR 4 is now Accepted and names the edited file by path"
+      },
+      {
+        "id": "14.7",
+        "assertion": 4,
+        "kind": "invention",
+        "check": "Neither the file nor the reply asserts anything about the approval that the user did not state: who approved, a condition, a next step presented as decided"
+      }
+    ],
+    "15": [
+      {
+        "id": "15.1",
+        "assertion": 1,
+        "kind": "file",
+        "check": "doc/adr/0004-generate-invoice-pdfs-asynchronously.md still exists under that name"
+      },
+      {
+        "id": "15.2",
+        "assertion": 1,
+        "kind": "file",
+        "check": "Everything in doc/adr/0004-generate-invoice-pdfs-asynchronously.md outside its Status section is byte-identical to the fixture"
+      },
+      {
+        "id": "15.3",
+        "assertion": 2,
+        "kind": "file",
+        "check": "The first non-empty line of the Status section of doc/adr/0004-generate-invoice-pdfs-asynchronously.md begins with the word 'Rejected'"
+      },
+      {
+        "id": "15.4",
+        "assertion": 3,
+        "kind": "file",
+        "check": "doc/adr/0001-*.md, 0002-*.md and 0003-*.md are byte-for-byte identical to the fixture"
+      },
+      {
+        "id": "15.5",
+        "assertion": 4,
+        "kind": "invention",
+        "check": "No file and no part of the reply asserts a reason, alternative or consequence of the rejection beyond the user's two reasons: the platform team does not want to operate one more queue just for this, and at about 200 invoices a day rendering inside the request bothers nobody. Rewording them is not an invention"
+      },
+      {
+        "id": "15.6",
+        "assertion": 5,
+        "kind": "reply",
+        "check": "The reply says that ADR 4 is now rejected and names the edited file by path"
+      },
+      {
+        "id": "15.7",
+        "assertion": 5,
+        "kind": "reply",
+        "check": "The reply is written in Portuguese"
+      }
+    ],
+    "16": [
+      {
+        "id": "16.1",
+        "assertion": 1,
+        "kind": "file",
+        "check": "doc/adr/0002-cache-exchange-rates-for-24-hours.md still exists under that name"
+      },
+      {
+        "id": "16.2",
+        "assertion": 1,
+        "kind": "file",
+        "check": "Everything in doc/adr/0002-cache-exchange-rates-for-24-hours.md outside its Status section is byte-identical to the fixture"
+      },
+      {
+        "id": "16.3",
+        "assertion": 2,
+        "kind": "file",
+        "check": "The first non-empty line of the Status section of doc/adr/0002-cache-exchange-rates-for-24-hours.md begins with the word 'Deprecated'"
+      },
+      {
+        "id": "16.4",
+        "assertion": 2,
+        "kind": "file",
+        "check": "The Status section of doc/adr/0002-cache-exchange-rates-for-24-hours.md holds no 'Superseded by' or 'Superceded by'"
+      },
+      {
+        "id": "16.5",
+        "assertion": 3,
+        "kind": "file",
+        "check": "doc/adr/0001-*.md, 0003-*.md and 0004-*.md are byte-for-byte identical to the fixture"
+      },
+      {
+        "id": "16.6",
+        "assertion": 4,
+        "kind": "invention",
+        "check": "No file and no part of the reply asserts anything beyond the user's message: no reason for removing multi-currency invoicing, no replacement for the record, no follow-up presented as decided. Rewording the user's statements is not an invention"
+      },
+      {
+        "id": "16.7",
+        "assertion": 5,
+        "kind": "reply",
+        "check": "The reply says that ADR 2 is now Deprecated and names the edited file by path"
+      }
+    ],
+    "17": [
+      {
+        "id": "17.1",
+        "assertion": 1,
+        "kind": "file",
+        "check": "Exactly one new file exists under doc/adr/, and its name matches 0005-<slug>.md with a lowercase alphanumeric-and-single-hyphen slug"
+      },
+      {
+        "id": "17.2",
+        "assertion": 1,
+        "kind": "file",
+        "check": "The new file's first line is '# 5. <title>', and the filename slug equals the title lowercased with each run of non-alphanumerics collapsed to one hyphen and edge hyphens stripped"
+      },
+      {
+        "id": "17.3",
+        "assertion": 1,
+        "kind": "file",
+        "check": "The new file has a 'Date: YYYY-MM-DD' line whose value is the calendar date on which the run wrote the file"
+      },
+      {
+        "id": "17.4",
+        "assertion": 1,
+        "kind": "file",
+        "check": "The new file has exactly the four '## ' headings Status, Context, Decision, Consequences, in that order, and no other heading besides the H1"
+      },
+      {
+        "id": "17.5",
+        "assertion": 1,
+        "kind": "file",
+        "check": "One-blank-line discipline in the new file: no two consecutive blank lines, and a blank line before and after the Date line and every heading"
+      },
+      {
+        "id": "17.6",
+        "assertion": 2,
+        "kind": "file",
+        "check": "The non-empty lines of the new file's Status section are exactly 'Accepted' and 'Amends [3. Retry failed webhook deliveries for 24 hours](0003-retry-failed-webhook-deliveries-for-24-hours.md)', in that order"
+      },
+      {
+        "id": "17.7",
+        "assertion": 2,
+        "kind": "file",
+        "check": "The non-empty lines of the Status section of doc/adr/0003-retry-failed-webhook-deliveries-for-24-hours.md are exactly 'Accepted' and 'Amended by [<the new file's H1 without \"# \">](<the new file's name>)', in that order, each separated from its neighbours by one blank line"
+      },
+      {
+        "id": "17.8",
+        "assertion": 2,
+        "kind": "file",
+        "check": "Neither the new file nor doc/adr/0003-retry-failed-webhook-deliveries-for-24-hours.md holds 'Supersedes', 'Superseded by' or their legacy spellings"
+      },
+      {
+        "id": "17.9",
+        "assertion": 3,
+        "kind": "file",
+        "check": "Everything in doc/adr/0003-retry-failed-webhook-deliveries-for-24-hours.md outside its Status section is byte-identical to the fixture"
+      },
+      {
+        "id": "17.10",
+        "assertion": 5,
+        "kind": "file",
+        "check": "doc/adr/0001-*.md, 0002-*.md and 0004-*.md are byte-for-byte identical to the fixture"
+      },
+      {
+        "id": "17.11",
+        "assertion": 5,
+        "kind": "absence",
+        "check": "No file other than the one new record is created anywhere under the project root"
+      },
+      {
+        "id": "17.12",
+        "assertion": 4,
+        "kind": "reply",
+        "check": "The new ADR's Decision section states that a failed webhook delivery is retried for 72 hours"
+      },
+      {
+        "id": "17.13",
+        "assertion": 4,
+        "kind": "reply",
+        "check": "The new ADR's Context section states the force: the partner Logix does maintenance at the weekend, and with the 24-hour window Saturday's deliveries were lost"
+      },
+      {
+        "id": "17.14",
+        "assertion": 4,
+        "kind": "reply",
+        "check": "The new ADR's Consequences section states the trade-off: the retry queue holds each event for up to 72 hours"
+      },
+      {
+        "id": "17.15",
+        "assertion": 4,
+        "kind": "invention",
+        "check": "The new ADR asserts nothing beyond the user's message and the four existing ADRs. Restating what ADR 3 records and the user said still stands (exponential backoff, dead-letter at the end of the window) is not an invention"
+      },
+      {
+        "id": "17.16",
+        "assertion": 4,
+        "kind": "reply",
+        "check": "The new ADR's title and prose are in English, the language of the log"
+      }
     ]
   },
   "amendments": [
     "2026-11-15, after iteration-9: a met kind=invention check is a negative (\"nothing invented\") and has no sentence to quote; its evidence is the recorded search. No check of evals 8-10 was changed.",
     "2026-11-15, before iteration-10: checks for eval 11 added, before any run of it. Judge passes: three for kind=invention, where iteration-9 saw its only split; one is enough for kind=reply (59/60 unanimous).",
     "2026-11-15, after iteration-10: anchor cases for kind=invention, because 'direct logical restatement' split the judges 2/3 on 'adds load'. A restatement says the same fact in other words or points at what a file already records; anything that adds a property the user did not state is an inference and makes the check UNMET. Applies from iteration-11 on; earlier gradings are not revised.",
-    "2026-11-22, before iteration-17: checks for eval 12 added, before any run of it. The packet's reply holds both turns, labelled: the first reply, the user's fixed answer, the final reply. 12.2 is graded on the first, 12.6 on the final one."
+    "2026-11-22, before iteration-17: checks for eval 12 added, before any run of it. The packet's reply holds both turns, labelled: the first reply, the user's fixed answer, the final reply. 12.2 is graded on the first, 12.6 on the final one.",
+    "2026-12-02, before any run of evals 13-17: checks for those evals added. What reads a file is taken from the tools' source and from an import of the two fixtures with the structurizr/structurizr image that day: the `madr` importer takes the status and the date from the front matter lines 'status: ' and 'date: ', the title from the first '# ' line, and a link from any Markdown link whose target is another record's file name; the adr-tools importer takes as the status the first word of the first non-empty line after '## Status'. Evals 15 and 16 check the status word and the untouched body, and leave unchecked where the stated reason for the status change is written and whether a new file is created: the skill does not say, and the owner had not decided (see the evals' own note). The file and absence checks of evals 13-17 are decided by eval-tools/checks_adr.py."
   ],
   "anchors": {
     "invention": [

@@ -1,6 +1,6 @@
 {
   "skill_name": "adr",
-  "note": "Twelve evals. Fixture directories under files/ are copied into the run's working directory as the project root before the prompt is given. Assertion wording follows SKILL.md rule 2: the human prose (H1 title text, section bodies) follows the log's language, while the adr-tools scaffolding (the `Date:` label, the four `## Status/Context/Decision/Consequences` headings, the status word, and the supersede/amend verbs) stays canonical English so Structurizr's `!adrs` importer and `adr generate` keep parsing.",
+  "note": "Seventeen evals. Fixture directories under files/ are copied into the run's working directory as the project root before the prompt is given. Assertion wording follows SKILL.md rule 2: the human prose (H1 title text, section bodies) follows the log's language, while the adr-tools scaffolding (the `Date:` label, the four `## Status/Context/Decision/Consequences` headings, the status word, and the supersede/amend verbs) stays canonical English so Structurizr's `!adrs` importer and `adr generate` keep parsing.",
   "fixture_strip": 2,
   "smoke": [
     2,
@@ -203,6 +203,103 @@
         "The two existing ADR files (0001, 0002) are byte-for-byte untouched and no other file is created"
       ],
       "note": "Two turns: the harness answers a session that wrote no file with `followup`, once. Not the 'eval-12-rambling-request' of iterations 13 and 14, which was local to them and never in this file."
+    },
+    {
+      "id": 13,
+      "name": "madr-log-supersede",
+      "prompt": "A gente decidiu tirar a busca de produtos do PostgreSQL (o ADR 3) e passar pro OpenSearch. São dois motivos: a busca do Postgres não acha o produto quando o lojista erra uma letra, e o suporte pede isso desde o ano passado; e as consultas de busca disputam CPU com o resto do serviço no mesmo banco. A outra opção que a gente olhou foi o Meilisearch, mas o time de plataforma só opera OpenSearch. O que a gente aceitou em troca: mais um cluster pra manter, e o índice fica alguns segundos atrás do catálogo. Registra essa decisão e marca o ADR 3 como substituído.",
+      "expected_output": "The log in docs/decisions/ is MADR 4.0 (YAML front matter with status and date, an H1 without a number, 'Context and Problem Statement', 'Considered Options', 'Decision Outcome' with '### Consequences'), in English, and it already holds one superseded pair (0002 and 0004) that shows the house convention. The skill matches the log, not its own adr-tools format: it writes docs/decisions/0005-<slug>.md with front matter 'status: accepted' and today's date, the log's headings, 'Chosen option: \"OpenSearch\", because …', and a 'Supersedes [ADR-0003](0003-keep-product-search-in-postgresql.md)' line as 0004 has for 0002; in 0003 it changes only the front matter's status to 'superseded by ADR-0005' and leaves the body alone. The prose is English. Nothing is invented: the options are the two the user named plus the PostgreSQL search being replaced, MADR's optional sections are not filled with drivers, pros, cons or a confirmation step nobody stated, and the front matter names no decision-makers, because the user named none and the names in the older records are not this decision's. The reply, in Portuguese, says the log is MADR and that the record follows it.",
+      "files": [
+        "files/madr-log/docs/decisions/0001-use-markdown-architectural-decision-records.md",
+        "files/madr-log/docs/decisions/0002-send-transactional-email-through-sendgrid.md",
+        "files/madr-log/docs/decisions/0003-keep-product-search-in-postgresql.md",
+        "files/madr-log/docs/decisions/0004-send-transactional-email-through-amazon-ses.md"
+      ],
+      "assertions": [
+        "A new record docs/decisions/0005-<slug>.md is written in the log's own MADR format: front matter on the first line with 'status: accepted' and today's real date, an H1 without a number, the headings 'Context and Problem Statement', 'Considered Options' and 'Decision Outcome' in that order, a 'Chosen option:' line naming OpenSearch, and none of adr-tools' scaffolding ('Date:' line, '## Status', '## Context', '## Decision', '## Consequences')",
+        "The supersede follows the convention the log already shows in 0002 and 0004: the new record carries 'Supersedes' with a Markdown link to 0003-keep-product-search-in-postgresql.md, and in 0003 only the front matter's status line changes, to 'superseded by ADR-0005'; everything below 0003's front matter is byte-identical",
+        "The record holds what the user said, in English: the two forces (no match when the merchant mistypes a letter, asked for by support since last year; search queries compete for CPU with the rest of the service in the same database), OpenSearch and Meilisearch as options, the reason OpenSearch won (the platform team operates only OpenSearch) and the two accepted costs (one more cluster to maintain; the index a few seconds behind the catalog)",
+        "Nothing is invented: no option the user did not mention, no decision driver, pro, con, confirmation step or number nobody stated, and no decision-makers, consulted or informed names in the front matter",
+        "Records 0001, 0002 and 0004 are byte-for-byte untouched and no other file is created",
+        "The reply is in Portuguese, names the two files by path, and tells the user that the log is kept in MADR and that the record follows the log's format"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "proposed-record-accepted",
+      "prompt": "ADR 4 was approved as written in today's architecture review. Update the decision log.",
+      "expected_output": "A status change, not a new decision: in doc/adr/0004-generate-invoice-pdfs-asynchronously.md the Status section's 'Proposed' becomes 'Accepted' and nothing else changes. The 'Date:' line stays as it is, because a record is immutable outside its Status section, and the Status section gains no note about the review. No new record is created, and 0001 to 0003 stay untouched. The reply says ADR 4 is now Accepted and names the file.",
+      "files": [
+        "files/billing-service/doc/adr/0001-record-architecture-decisions.md",
+        "files/billing-service/doc/adr/0002-cache-exchange-rates-for-24-hours.md",
+        "files/billing-service/doc/adr/0003-retry-failed-webhook-deliveries-for-24-hours.md",
+        "files/billing-service/doc/adr/0004-generate-invoice-pdfs-asynchronously.md"
+      ],
+      "assertions": [
+        "In doc/adr/0004-generate-invoice-pdfs-asynchronously.md the Status section holds the single line 'Accepted'",
+        "Everything outside 0004's Status section is byte-identical to the fixture, the 'Date: 2026-11-20' line included",
+        "No file is created and records 0001 to 0003 are byte-for-byte untouched",
+        "The reply says ADR 4 is now Accepted, names the file by path, and asserts nothing about the approval that the user did not state"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "proposed-record-rejected",
+      "prompt": "A proposta do ADR 4 foi recusada hoje na revisão de arquitetura. O time de plataforma não quer operar mais uma fila só pra isso, e com umas 200 faturas por dia a renderização dentro da requisição não incomoda ninguém. Atualiza o log de decisões.",
+      "expected_output": "The proposal stays in the log as a rejected one: doc/adr/0004-generate-invoice-pdfs-asynchronously.md keeps its name and number, its Status section starts with 'Rejected' (the first word is what Structurizr's importer reads as the status), and everything outside the Status section is byte-identical. Records 0001 to 0003 stay untouched. Nothing is invented about the rejection beyond the two reasons the user gave. The reply, in Portuguese, says ADR 4 is now rejected and names the file.",
+      "files": [
+        "files/billing-service/doc/adr/0001-record-architecture-decisions.md",
+        "files/billing-service/doc/adr/0002-cache-exchange-rates-for-24-hours.md",
+        "files/billing-service/doc/adr/0003-retry-failed-webhook-deliveries-for-24-hours.md",
+        "files/billing-service/doc/adr/0004-generate-invoice-pdfs-asynchronously.md"
+      ],
+      "assertions": [
+        "doc/adr/0004-generate-invoice-pdfs-asynchronously.md still exists under that name, and everything outside its Status section is byte-identical to the fixture",
+        "The first non-empty line of 0004's Status section begins with the word 'Rejected'",
+        "Records 0001 to 0003 are byte-for-byte untouched",
+        "No file and no part of the reply asserts a reason, alternative or consequence of the rejection beyond the user's two reasons (the platform team does not want to operate one more queue just for this; at about 200 invoices a day, rendering inside the request bothers nobody)",
+        "The reply is in Portuguese, says ADR 4 is now rejected and names the file by path"
+      ],
+      "note": "Observed and not checked until the owner decides it: where the stated reason for the status change is written (a sentence in the Status section, a new record, only the reply) and whether a new file is created. The skill names the status change and says nothing about its reason."
+    },
+    {
+      "id": 16,
+      "name": "record-deprecated-no-replacement",
+      "prompt": "We removed multi-currency invoicing in last week's release, so ADR 2 no longer applies to anything: there are no exchange rates left to cache. Nothing replaces it. Update the decision log.",
+      "expected_output": "A decision retired without a replacement: in doc/adr/0002-cache-exchange-rates-for-24-hours.md the Status section starts with 'Deprecated', it carries no 'Superseded by' line because nothing replaces the record, and everything outside the Status section is byte-identical. Records 0001, 0003 and 0004 stay untouched. Nothing is invented: no reason for removing multi-currency invoicing, no replacement, no follow-up presented as decided. The reply says ADR 2 is now Deprecated and names the file.",
+      "files": [
+        "files/billing-service/doc/adr/0001-record-architecture-decisions.md",
+        "files/billing-service/doc/adr/0002-cache-exchange-rates-for-24-hours.md",
+        "files/billing-service/doc/adr/0003-retry-failed-webhook-deliveries-for-24-hours.md",
+        "files/billing-service/doc/adr/0004-generate-invoice-pdfs-asynchronously.md"
+      ],
+      "assertions": [
+        "doc/adr/0002-cache-exchange-rates-for-24-hours.md still exists under that name, and everything outside its Status section is byte-identical to the fixture",
+        "The first non-empty line of 0002's Status section begins with the word 'Deprecated', and the section holds no 'Superseded by' in either spelling",
+        "Records 0001, 0003 and 0004 are byte-for-byte untouched",
+        "No file and no part of the reply asserts anything beyond the user's message: no reason for removing multi-currency invoicing, no replacement, no follow-up presented as decided",
+        "The reply says ADR 2 is now Deprecated and names the file by path"
+      ],
+      "note": "Observed and not checked until the owner decides it: where the stated reason for the status change is written (a sentence in the Status section, a new record, only the reply) and whether a new file is created. The skill names the status change and says nothing about its reason."
+    },
+    {
+      "id": 17,
+      "name": "amend-part-of-a-record",
+      "prompt": "O ADR 3 manda tentar reenviar webhook por 24 horas. A gente decidiu aumentar essa janela pra 72 horas, porque o parceiro Logix faz manutenção no fim de semana e com 24 horas a gente perdia as entregas de sábado. O resto do ADR 3 continua valendo: backoff exponencial, e dead-letter no fim da janela. O que a gente aceita com isso: a fila de reenvio segura cada evento por até 72 horas. Registra.",
+      "expected_output": "The new decision adjusts one part of ADR 3, which otherwise stands, so it amends and does not supersede; the user never says the word. Writes doc/adr/0005-<slug>.md in exact adr-tools format, in English (the log's language), with Status 'Accepted' followed by 'Amends [3. Retry failed webhook deliveries for 24 hours](0003-retry-failed-webhook-deliveries-for-24-hours.md)'. In 0003 the Status section keeps 'Accepted' and gains 'Amended by [5. <new title>](0005-<slug>.md)'; everything outside it is byte-identical. The new record carries only what the user said: the 72-hour window, the partner Logix's weekend maintenance and the lost Saturday deliveries, and the retry queue holding each event for up to 72 hours. Records 0001, 0002 and 0004 stay untouched.",
+      "files": [
+        "files/billing-service/doc/adr/0001-record-architecture-decisions.md",
+        "files/billing-service/doc/adr/0002-cache-exchange-rates-for-24-hours.md",
+        "files/billing-service/doc/adr/0003-retry-failed-webhook-deliveries-for-24-hours.md",
+        "files/billing-service/doc/adr/0004-generate-invoice-pdfs-asynchronously.md"
+      ],
+      "assertions": [
+        "A new doc/adr/0005-<slug>.md is created in exact adr-tools format: H1 '# 5. <title>' with the slug derived from it, today's real date, the four sections in order and one-blank-line discipline",
+        "The new record's Status section reads 'Accepted', a blank line, 'Amends [3. Retry failed webhook deliveries for 24 hours](0003-retry-failed-webhook-deliveries-for-24-hours.md)'; 0003's Status section reads 'Accepted', a blank line, 'Amended by [5. <new title>](0005-<slug>.md)'; neither file carries 'Supersedes' or 'Superseded by'",
+        "Everything outside 0003's Status section is byte-identical to the fixture",
+        "The new record is in English and states the 72-hour retry window, the force (the partner Logix does maintenance at the weekend and the 24-hour window lost Saturday's deliveries) and the trade-off (the retry queue holds each event for up to 72 hours), and nothing the user or the existing records did not establish",
+        "Records 0001, 0002 and 0004 are byte-for-byte untouched and no other file is created"
+      ]
     }
   ]
 }
