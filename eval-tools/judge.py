@@ -26,6 +26,7 @@ to re-judge it in the same batch, which is what a changed packet requires.
 """
 import argparse
 import concurrent.futures as cf
+import datetime
 import json
 import os
 import random
@@ -144,6 +145,13 @@ def packet(pid, run, it, base, prompts):
     fixture = it / run["fixture"] if run.get("fixture") else None
     negative = NEGATIVE_RULE if any(c["kind"] == "negative" for c in checks) else ""
     parts = [RULES.format(pid=pid, negative=negative), "## The user's message\n\n" + prompts[ev]]
+    # A judge knows the day it runs. Shown a run of an earlier day, it reads the date the session
+    # wrote as its own day ("Written on: ...") as a wrong date. A packet built the day of the run
+    # does not get this section, so it stays as it was before the section existed.
+    ran = datetime.date.fromtimestamp(reply_path.stat().st_mtime)
+    if ran != datetime.date.today():
+        parts.append(f"## When the session ran\n\n{ran.isoformat()}. A date the session wrote as the day of its "
+                     "own writing is that day, not the day you read this packet.")
     before = {}
     if fixture:
         sec = ["## Files in the project before the run"]

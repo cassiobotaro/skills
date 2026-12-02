@@ -130,6 +130,11 @@ They cost real runs; each one produced a healthy-looking wrong number.
   judge call with "embedded null byte", and a rendered SVG a session left behind failed it
   with "Argument list too long", on every retry. `judge.py` now names such a file in the
   packet and does not embed it (a NUL byte, or more than 20 kB).
+- **A judge knows the day it runs, not the day of the run it reads.** Judged a day later, a
+  postmortem with "Escrito em: 2026-12-01" had that date read as invented ("does not match
+  today's date") by one pass of three, and a check that had been met turned unmet. `judge.py`
+  now tells the judge the day the session ran when a packet is built on a later day; a packet
+  built the day of the run is unchanged.
 - **Close stdin on every nested `claude -p`** (`stdin=subprocess.DEVNULL`): the CLI appends
   piped stdin to the prompt. The helpers do this.
 - **Start headless sessions with `SHELL=/bin/bash`.** The author's zsh aliases `ls` to `eza`,

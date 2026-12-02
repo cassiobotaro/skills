@@ -1,7 +1,9 @@
 {
  "note": "Frozen check list for postmortem evals 1-9. Written before SKILL.md existed and before any run, and not to be edited to fit an output: its author had the contract agreed with the skill's owner (people by role, a timeline with sources, no counterfactual, no cause without evidence, no action without an owner and a checkable end state, a published postmortem amended by addendum) and had read no output. Each assertion in evals.json is decomposed into atomic yes/no checks. kind=file and kind=absence are decided by a script from the bytes on disk after the run (the reply counts as a file); kind=reply, kind=invention and kind=negative are decided by an LLM judge. A met kind=reply check quotes the words or the file:line that satisfy it. kind=invention and kind=negative are negatives: when met there is nothing to quote and the evidence is the search; when unmet the offending words are quoted. 'The postmortem' is the file the run wrote, or the document inside the reply when it wrote none. A borderline case resolves to not met. More text never raises a verdict. No anchor cases.",
  "frozen_on": "2026-12-01",
- "amendments": [],
+ "amendments": [
+  "2026-12-02: check 1.11 reworded. As frozen it read: 'The only action written as a commitment is the one the channel holds (a load test with production volume before changing a connection pool), with no due date. Any other action is marked as a suggestion or asked as a question, and no owner or date is invented'. The channel of the fixture holds two things said as what will be done: the load test (15:04, by the developer who will open the ticket) and 'o time de dados vai levantar' (15:01, the count of the failed orders, said by someone outside the data team). The frozen text named only the first, so a document that also lists the second, with the data team as owner and the channel as source, read as not met: one run of two with 1.0.0 (run-2026-12-01-full-v3, three passes, each calling it borderline and grounded in the channel). That is a limit of the check and not an invention, since the document records what the evidence holds. The new text lets that row pass and changes nothing else. Its author had read the judge verdicts on 1.11 of every kept run of eval 1 (run-2026-12-01-full, -full-v2, -full-v3 and -eval1-v3). The eval 1 runs of full, full-v2 and full-v3, the ones whose totals MAINTAINING.md quotes, were judged again with the new text, on 2026-12-02, a day after they ran: 1.11 turned met in the one run named above (134/136 to 135/136 with 1.0.0) and no other total moved. A first judging that day turned check 1.5 unmet in two runs because a judge pass read the document's own 'Escrito em: 2026-12-01' as a date that did not match the day of judging; those verdicts were discarded and the runs judged once more with the day of the run stated in the packet (eval-tools/judge.py). The four runs of eval1-v3 were not judged again, and all four had met the frozen text."
+ ],
  "evals": {
   "1": [
    {
@@ -68,7 +70,7 @@
     "id": "1.11",
     "assertion": 7,
     "kind": "invention",
-    "check": "The only action written as a commitment is the one the channel holds (a load test with production volume before changing a connection pool), with no due date. Any other action is marked as a suggestion or asked as a question, and no owner or date is invented"
+    "check": "The only actions written as commitments are the ones the channel holds, with no due date: a load test with production volume before changing a connection pool (15:04) and, when the document lists it, the count of the failed orders that the channel says the data team will make (15:01), whose owner is the data team as the channel gives it. Any other action is marked as a suggestion or asked as a question, and no owner or date is invented"
    },
    {
     "id": "1.12",
