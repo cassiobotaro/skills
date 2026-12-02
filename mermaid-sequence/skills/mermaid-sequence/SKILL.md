@@ -214,7 +214,13 @@ container mounts that directory), then:
 
    The container reads input from `/data`, so mount the directory that holds the `.mmd`
    and pass paths relative to it; `-u` keeps the output owned by the user instead of
-   root. With Podman:
+   root. When you run it yourself, make it a call of its own with the values written
+   in: one `docker run` and nothing else in the call, with the output of `id -u` and
+   `id -g` and the absolute path of the directory, and no `$` anywhere in it (the exit
+   code comes back with the result). A host that checks each command against what the
+   user allowed cannot check one that holds a substitution or a variable, so it refuses
+   the call or stops to ask the user. The command you hand to the user keeps the
+   block's form. With Podman:
    `podman run --userns keep-id --user "$UID" --rm -v "$DIR":/data:z ghcr.io/mermaid-js/mermaid-cli/mermaid-cli -i d.mmd -o d.svg`
    (the same image on GitHub's registry).
    - On a parse error, fix the diagram and re-run until it exits clean.
