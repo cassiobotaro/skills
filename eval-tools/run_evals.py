@@ -142,12 +142,18 @@ def main():
             runs.append({"key": f"{ev}/{a.cell}/run-{n}", "eval": ev, "cell": a.cell,
                          "reply": f"{d}/response.md", "root": f"{d}/outputs",
                          "fixture": f"fixtures/eval-{ev}"})
+    manifest = os.path.join(out, "runs.json")
+    if os.path.exists(manifest):
+        # An earlier call with this label (the other cell, or other evals) listed its runs here.
+        earlier = json.load(open(manifest))
+        rerun = {r["key"] for r in runs}
+        runs = [r for r in earlier["runs"] if r["key"] not in rerun] + runs
+        skill = skill or earlier.get("skill")   # a without_skill call has none to record
     json.dump({"checks": "../evals/checks-baseline.json", "evals": "../evals/evals.json",
-               "model": a.model, "skill": skill, "runs": runs},
-              open(os.path.join(out, "runs.json"), "w"), indent=2)
+               "model": a.model, "skill": skill, "runs": runs}, open(manifest, "w"), indent=2)
     usd = sum(r.get("usd") or 0 for r in results)
     errors = sum(1 for r in results if "error" in r)
-    print(f"{len(runs)} runs -> {out}  cost US$ {usd:.2f}  errors {errors}")
+    print(f"{len(results) - errors} runs -> {out} ({len(runs)} listed in runs.json)  cost US$ {usd:.2f}  errors {errors}")
 
 
 if __name__ == "__main__":

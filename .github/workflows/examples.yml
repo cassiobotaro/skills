@@ -1,0 +1,32 @@
+name: Examples
+
+# The images carry no pinned tag, so an example can stop parsing without any change here:
+# the weekly run is the one that catches it.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "*/skills/**"
+      - "scripts/validate_examples.py"
+      - ".github/workflows/examples.yml"
+  pull_request:
+    paths:
+      - "*/skills/**"
+      - "scripts/validate_examples.py"
+      - ".github/workflows/examples.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  examples:
+    name: Examples against the Docker images
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Validate the workspaces, diagrams, theme names and theme tags the skills carry
+        run: python3 scripts/validate_examples.py

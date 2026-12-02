@@ -48,13 +48,19 @@ change a skill to fix a behavior seen only on a model the author does not use.
 
    ```bash
    eval-tools/run_evals.py <plugin> --evals all --runs 2 --label full
+   eval-tools/run_evals.py <plugin> --evals all --runs 2 --label full --cell without_skill
    eval-tools/judge.py packets <plugin>-workspace/run-<date>-full
    eval-tools/judge.py judge   <plugin>-workspace/run-<date>-full
    eval-tools/judge.py table   <plugin>-workspace/run-<date>-full
    ```
 
-   Checks of kind `file` and `absence` need a `script-checks.json` in the run directory
-   (`{"<run key>": {"<check id>": true}}`); without it they are reported as not scored.
+   A second call with the same `--label` (the other cell, or other evals) adds its runs to the
+   same `runs.json`. Checks of kind `file` and `absence` need a `script-checks.json` in the run
+   directory (`{"<run key>": {"<check id>": true}}`); without it they are reported as not
+   scored. `checks_structurizr_mermaid.py` and `checks_postmortem.py` write it for those three
+   skills, before `judge.py table`; the first needs Docker, because it validates every
+   workspace and renders every diagram itself. The scripts of the other skills are in the
+   archive tag, next to the iteration that used them.
 3. **Trigger check, only when the description changes**: `run_trigger_eval.py --routine` on
    the current text and on the candidate, the same day.
 
@@ -118,13 +124,10 @@ They cost real runs; each one produced a healthy-looking wrong number.
   allows on top of the script's own list (docker, python3 and npx on 2026-11-30). A check list
   frozen on "no session can run Docker" had to be amended after the runs. Read the
   `permission_denials` and the tool calls in `timing.json` before stating what a session could do.
-- **`run_evals.py` rewrites `runs.json` on every call.** Two cells under one `--label` share the
-  directory, and the second call leaves only its own runs listed: keep a copy after each cell
-  and merge the `runs` lists before `judge.py packets`.
-- **A packet holds every file of the project after the run.** A binary file (a `.pyc`) fails
-  the judge call with "embedded null byte", and a rendered SVG the session left behind fails
-  it with "Argument list too long", on every retry. Replace that file's content in the packet
-  with a one-line marker and run `judge` again.
+- **A packet travels as one argument of `claude -p`.** A binary file (a `.pyc`) failed the
+  judge call with "embedded null byte", and a rendered SVG a session left behind failed it
+  with "Argument list too long", on every retry. `judge.py` now names such a file in the
+  packet and does not embed it (a NUL byte, or more than 20 kB).
 - **Close stdin on every nested `claude -p`** (`stdin=subprocess.DEVNULL`): the CLI appends
   piped stdin to the prompt. The helpers do this.
 - **Start headless sessions with `SHELL=/bin/bash`.** The author's zsh aliases `ls` to `eza`,

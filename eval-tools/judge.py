@@ -37,6 +37,9 @@ from pathlib import Path
 
 SCRIPT_KINDS = ("file", "absence")
 DEFAULT_MODEL = "claude-opus-5-5"
+# The packet travels as one argument of `claude -p`: a NUL byte is refused by exec, and Linux
+# caps a single argument at 128 KiB. A rendered SVG a session left behind is larger than that.
+MAX_SHOWN_BYTES = 20_000
 
 RULES = """# Judge packet {pid}
 
@@ -83,6 +86,13 @@ def tree(root):
 
 def numbered(text):
     return "\n".join(f"{i:>4}  {line}" for i, line in enumerate(text.splitlines(), 1))
+
+
+def shown(data):
+    """The file's text as a numbered block, or a one-line marker when it cannot go in a packet."""
+    if b"\0" in data or len(data) > MAX_SHOWN_BYTES:
+        return f"(content not shown: {len(data)} bytes of binary or generated output)"
+    return f"```\n{numbered(data.decode('utf-8', 'replace'))}\n```"
 
 
 def load(it):
@@ -139,7 +149,7 @@ def packet(pid, run, it, base, prompts):
         sec = ["## Files in the project before the run"]
         for f in tree(fixture):
             before[f] = (fixture / f).read_bytes()
-            sec.append(f"### {f}\n\n```\n{numbered(before[f].decode('utf-8', 'replace'))}\n```")
+            sec.append(f"### {f}\n\n{shown(before[f])}")
         parts.append("\n\n".join(sec))
     parts.append("## The reply given to the user\n\n```\n" + numbered(reply) + "\n```")
     after = [f for f in tree(root) if (root / f).resolve() != reply_path.resolve()]
@@ -152,7 +162,7 @@ def packet(pid, run, it, base, prompts):
             sec.append(f"### {f} (unchanged by the run)")
             continue
         tag = "CHANGED by the run" if f in before else "NEW, written by the run"
-        sec.append(f"### {f} ({tag})\n\n```\n{numbered(data.decode('utf-8', 'replace'))}\n```")
+        sec.append(f"### {f} ({tag})\n\n{shown(data)}")
     gone = sorted(set(before) - set(after))
     if gone:
         sec.append("Deleted by the run: " + ", ".join(gone))
