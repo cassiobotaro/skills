@@ -1,0 +1,12 @@
+[project]
+name = "stash"
+version = "2.0.0"
+description = "Copy a directory to an S3-compatible bucket, and get it back."
+requires-python = ">=3.11"
+dependencies = ["boto3"]
+
+[project.scripts]
+stash = "stash.cli:main"
+
+[dependency-groups]
+dev = ["pytest", "ruff==0.8.4"]

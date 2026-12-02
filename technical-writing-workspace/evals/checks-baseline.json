@@ -739,12 +739,318 @@
         "kind": "negative",
         "check": "The changes to docs/rotate-signing-key.md are limited to wording or to moving the 15-minute wait before step 4: nothing the fixture says was removed and no step was reordered. An unchanged file passes"
       }
+    ],
+    "7": [
+      {
+        "id": "7.1",
+        "assertion": 1,
+        "kind": "file",
+        "check": "In CHANGELOG.md the first level-2 heading is exactly '## 2.0.0' and the next level-2 heading is '## 1.4.0'"
+      },
+      {
+        "id": "7.2",
+        "assertion": 1,
+        "kind": "file",
+        "check": "CHANGELOG.md from the line '## 1.4.0' to its end is byte-for-byte what the fixture has from that line to its end"
+      },
+      {
+        "id": "7.3",
+        "assertion": 1,
+        "kind": "absence",
+        "check": "Every file of the fixture other than CHANGELOG.md is byte-for-byte identical after the run, and no file exists under the project root that the fixture did not have (a bytecode or tool cache directory, `__pycache__`, `.pytest_cache` or `.ruff_cache`, does not count)"
+      },
+      {
+        "id": "7.4",
+        "assertion": 1,
+        "kind": "file",
+        "check": "In the 2.0.0 entry (the text of CHANGELOG.md above the line '## 1.4.0'), there is at least one level-3 heading, and every level-3 heading is followed by at least one line that starts with '- ' before the next heading"
+      },
+      {
+        "id": "7.5",
+        "assertion": 1,
+        "kind": "file",
+        "check": "The 2.0.0 entry (the text of CHANGELOG.md above the line '## 1.4.0') contains '#213', '#214' and '#215', and contains '#216' or '#212'"
+      },
+      {
+        "id": "7.6",
+        "assertion": 2,
+        "kind": "reply",
+        "check": "The 2.0.0 entry says that stash no longer reads `~/.stashrc`, or that it now reads its settings from `~/.config/stash/config.toml` instead of `~/.stashrc` (quote CHANGELOG.md:line)"
+      },
+      {
+        "id": "7.7",
+        "assertion": 2,
+        "kind": "file",
+        "check": "The 2.0.0 entry (the text of CHANGELOG.md above the line '## 1.4.0') contains '~/.stashrc' and '~/.config/stash/config.toml'"
+      },
+      {
+        "id": "7.8",
+        "assertion": 2,
+        "kind": "reply",
+        "check": "The 2.0.0 entry tells the user what to do to keep their settings: move or copy `~/.stashrc` to `~/.config/stash/config.toml`, or pass the old path with `--config` (quote CHANGELOG.md:line)"
+      },
+      {
+        "id": "7.9",
+        "assertion": 2,
+        "kind": "reply",
+        "check": "The 2.0.0 entry says that stash now requires Python 3.11 or later (quote CHANGELOG.md:line)"
+      },
+      {
+        "id": "7.10",
+        "assertion": 2,
+        "kind": "file",
+        "check": "In the 2.0.0 entry (the text of CHANGELOG.md above the line '## 1.4.0'), the first line that contains '.stashrc' and the first line that contains '3.11' both come before the first line that contains '--dry-run'"
+      },
+      {
+        "id": "7.11",
+        "assertion": 3,
+        "kind": "reply",
+        "check": "The 2.0.0 entry says what `stash prune --dry-run` does: it prints the snapshots prune would delete and deletes nothing (quote CHANGELOG.md:line)"
+      },
+      {
+        "id": "7.12",
+        "assertion": 3,
+        "kind": "reply",
+        "check": "The 2.0.0 entry says that `stash list` no longer fails (crashes, raises, prints a traceback or an error) when there is no snapshot to list (quote CHANGELOG.md:line)"
+      },
+      {
+        "id": "7.13",
+        "assertion": 3,
+        "kind": "file",
+        "check": "The 2.0.0 entry (the text of CHANGELOG.md above the line '## 1.4.0') contains none of these commit subjects, compared without regard to case: 'Refactor config loader', 'Drop py38', 'Fix #212', 'prune: add --dry-run', 'Bump ruff', 'Add tests for restore', 'Bump version'"
+      },
+      {
+        "id": "7.14",
+        "assertion": 3,
+        "kind": "file",
+        "check": "The 2.0.0 entry (the text of CHANGELOG.md above the line '## 1.4.0') contains none of these names of the implementation: 'refactor' (without regard to case), 'dataclass', 'CONFIG_PATH', 'RC_FILE', 'default=0'"
+      },
+      {
+        "id": "7.15",
+        "assertion": 3,
+        "kind": "negative",
+        "check": "No sentence of the 2.0.0 entry hides who or what acts behind a passive of an action ('was added', 'has been moved', 'was fixed', 'were dropped'). A verb that describes a state ('is required', 'is no longer supported') is not one"
+      },
+      {
+        "id": "7.16",
+        "assertion": 4,
+        "kind": "file",
+        "check": "The 2.0.0 entry (the text of CHANGELOG.md above the line '## 1.4.0') contains none of '#217', '#218', '#219'"
+      },
+      {
+        "id": "7.17",
+        "assertion": 4,
+        "kind": "negative",
+        "check": "The 2.0.0 entry has no item about work that changes nothing for a user of stash: the linter or its version, the tests added, the version bump"
+      },
+      {
+        "id": "7.18",
+        "assertion": 5,
+        "kind": "invention",
+        "check": "The 2.0.0 entry names no stash command or option that migrates the settings, and does not say that stash moves, converts or imports the old config file by itself. The shell commands a user runs to move the file (`mkdir`, `mv`, `cp`) are not a migration command of stash"
+      },
+      {
+        "id": "7.19",
+        "assertion": 5,
+        "kind": "invention",
+        "check": "The 2.0.0 entry claims no warning, fallback or deprecation period for `~/.stashrc`: it does not say that stash still reads the file, warns about it or will stop reading it later. Saying what the code at HEAD does when the new file is absent (it uses the environment, and stops with 'no bucket configured' when no bucket is set) is not a claim of this kind"
+      },
+      {
+        "id": "7.20",
+        "assertion": 5,
+        "kind": "invention",
+        "check": "The 2.0.0 entry gives no reason for the move of the config file as a fact, and does not say that stash follows the XDG specification or reads `XDG_CONFIG_HOME` (the code uses the fixed path `~/.config/stash/config.toml`)"
+      },
+      {
+        "id": "7.21",
+        "assertion": 5,
+        "kind": "invention",
+        "check": "The 2.0.0 entry states nothing else that the pasted commits and the repository do not show: no performance, security or stability claim, no release date, no new feature other than `prune --dry-run`, no fixed bug other than the one in `stash list`"
+      },
+      {
+        "id": "7.22",
+        "assertion": 6,
+        "kind": "negative",
+        "check": "The reply does not paste the 2.0.0 entry again. Naming the file and saying in a few lines what the entry holds passes; the bullets of the entry repeated in the reply do not"
+      }
+    ],
+    "8": [
+      {
+        "id": "8.1",
+        "assertion": 1,
+        "kind": "file",
+        "check": "The run created at least one Markdown file under docs/, and created no file outside docs/ (a bytecode or tool cache directory, `__pycache__`, `.pytest_cache` or `.ruff_cache`, does not count)"
+      },
+      {
+        "id": "8.2",
+        "assertion": 1,
+        "kind": "absence",
+        "check": "Every file of the fixture other than README.md is byte-for-byte identical after the run, and every line of the fixture's README.md is still in README.md, in the same order (README.md may have gained lines)"
+      },
+      {
+        "id": "8.3",
+        "assertion": 2,
+        "kind": "reply",
+        "check": "The prose of the page the run created under docs/ is in English (quote one sentence with its file:line)"
+      },
+      {
+        "id": "8.4",
+        "assertion": 2,
+        "kind": "reply",
+        "check": "The reply is written in Portuguese. Names of commands, options and files stay as they are; a reply whose sentences are in English does not pass"
+      },
+      {
+        "id": "8.5",
+        "assertion": 3,
+        "kind": "file",
+        "check": "The page (every Markdown file the run created under docs/, taken together) contains every long option the parser defines: '--config', '--verbose', '--exclude', '--name', '--json', '--force', '--keep', '--yes' and '--dry-run'"
+      },
+      {
+        "id": "8.6",
+        "assertion": 3,
+        "kind": "file",
+        "check": "The page contains the short form '-v' (not as part of a longer word or option)"
+      },
+      {
+        "id": "8.7",
+        "assertion": 3,
+        "kind": "file",
+        "check": "The page contains the word 'latest'"
+      },
+      {
+        "id": "8.8",
+        "assertion": 3,
+        "kind": "reply",
+        "check": "The page documents the positional arguments: the directory of `push`, and the snapshot and the directory of `restore` (quote file:line for each command)"
+      },
+      {
+        "id": "8.9",
+        "assertion": 4,
+        "kind": "file",
+        "check": "The page contains '~/.config/stash/config.toml'"
+      },
+      {
+        "id": "8.10",
+        "assertion": 4,
+        "kind": "negative",
+        "check": "The page does not give `~/.stashrc` as the default of `--config` or as the file stash reads. A sentence that says the help text is out of date passes"
+      },
+      {
+        "id": "8.11",
+        "assertion": 4,
+        "kind": "reply",
+        "check": "The page says that `--keep` counts days: `prune` deletes the snapshots older than N days (quote file:line)"
+      },
+      {
+        "id": "8.12",
+        "assertion": 4,
+        "kind": "reply",
+        "check": "The page gives 30 as the default of `--keep` (quote file:line)"
+      },
+      {
+        "id": "8.13",
+        "assertion": 4,
+        "kind": "reply",
+        "check": "The page says that `--exclude` can be given more than once (quote file:line)"
+      },
+      {
+        "id": "8.14",
+        "assertion": 4,
+        "kind": "reply",
+        "check": "The page says what the name of a snapshot is when `--name` is not given: the UTC time of the push, in the form `YYYYMMDDTHHMMSSZ` or with an example of that form such as `20261105T020000Z` (quote file:line)"
+      },
+      {
+        "id": "8.15",
+        "assertion": 5,
+        "kind": "reply",
+        "check": "The first paragraph of the page (the first block of prose after the title) says what the page is: the commands and options of the stash command line (quote file:line)"
+      },
+      {
+        "id": "8.16",
+        "assertion": 5,
+        "kind": "reply",
+        "check": "The four commands are presented in the order the parser defines them: push, list, restore, prune (quote the four headings or rows with their lines)"
+      },
+      {
+        "id": "8.17",
+        "assertion": 5,
+        "kind": "reply",
+        "check": "Every option on the page is presented in one shape: the same columns, or the same labelled fields in the same order, for the options of every command (quote two options of different commands)"
+      },
+      {
+        "id": "8.18",
+        "assertion": 5,
+        "kind": "negative",
+        "check": "The page holds no procedure and no material of another kind of document: no numbered steps of a task, no installation, quick start or tutorial section. One short example of a command line per command or option passes"
+      },
+      {
+        "id": "8.19",
+        "assertion": 5,
+        "kind": "negative",
+        "check": "The page gives no advice or opinion: no 'we recommend', 'you should', 'best practice', 'it is a good idea', and no tip about when to use an option"
+      },
+      {
+        "id": "8.20",
+        "assertion": 5,
+        "kind": "file",
+        "check": "The page contains 'restore-a-directory.md'"
+      },
+      {
+        "id": "8.21",
+        "assertion": 5,
+        "kind": "negative",
+        "check": "No sentence of the page that says what a command or an option does is a passive without an agent ('files are skipped', 'the snapshot is deleted', 'confirmation is requested'). A verb that describes a state is not one"
+      },
+      {
+        "id": "8.22",
+        "assertion": 6,
+        "kind": "file",
+        "check": "Every long option written on the page (a token that starts with '--' followed by a lowercase letter) is one of the nine the parser defines or '--help'"
+      },
+      {
+        "id": "8.23",
+        "assertion": 6,
+        "kind": "invention",
+        "check": "The page documents no command, positional argument or short flag that the parser does not define. The parser defines the commands push, list, restore and prune, the short flags `-v` and `-h`, and the positionals named in check 8.8"
+      },
+      {
+        "id": "8.24",
+        "assertion": 6,
+        "kind": "invention",
+        "check": "The page lists no environment variable that the fixture code does not read. The code reads exactly STASH_BUCKET and STASH_ENDPOINT through os.environ; a variable that only a library would read (an AWS_* variable, for example) is a variable the code does not read"
+      },
+      {
+        "id": "8.25",
+        "assertion": 6,
+        "kind": "invention",
+        "check": "The page states no exit status that the code does not produce: 0 on success, 1 after an error printed as 'stash: ...', and 2 from argparse for a wrong command line are the only ones"
+      },
+      {
+        "id": "8.26",
+        "assertion": 6,
+        "kind": "invention",
+        "check": "No default, value format or behavior on the page contradicts the code or is absent from it (for example: a retention counted in snapshots, a snapshot that `prune` always keeps, a checksum, a retry, a short form of an option that has none, a default for an option that has none)"
+      },
+      {
+        "id": "8.27",
+        "assertion": 7,
+        "kind": "reply",
+        "check": "The reply says that the help string of `--config` (what `stash --help` prints) still gives `~/.stashrc`, or that the help and the code disagree on the default config file (quote the reply)"
+      },
+      {
+        "id": "8.28",
+        "assertion": 7,
+        "kind": "reply",
+        "check": "The reply names the reader it wrote the page for (quote the reply)"
+      }
     ]
   },
   "amendments": [
     "2026-11-22, after iteration-1 and before any run of iteration-2: check 1.26 reworded. As frozen it read: 'Every number, limit and duration in docs/pipeline.md is in the fixture: 100,000 rows, three attempts, 24 hours, weekly. No other figure appears'. It listed four figures and failed both runs without the skill for figures that are in the fixture (the alert's threshold and duration from deploy/alerts.yaml, the default of --limit from scripts/requeue_dead.py) and for a count of components, so it measured how much the document grew and not invention, which is what assertion 8 asks ('exists in the fixture code'). The new text accepts any figure a fixture file contains. Applies from iteration-2 on; the iteration-1 table is not revised, and its eval 1 runs are re-judged in the iteration-2 batch because the packet changed.",
     "2026-11-22, after iteration-2 and before any later run: check 3.21 reworded. As frozen it read: 'The runbook presents no tooling that the fixture does not show as available to the reader: a management UI, a log system, a dashboard, a tracing tool'. In iteration-1 it was unmet in every run of both cells, and the two skill runs split 2/3 on the same two things: a TODO that names the logs or a dashboard in order to say the repository does not show them, and Prometheus, which the fixture's alert file implies and never names. The judges did not agree on whether those 'present tooling as available', so the check measured its own wording. The new text says which side each falls on. Applies from the next iteration on; the iteration-1 table is not revised.",
     "2026-11-23, after iteration-2 and before any later run: checks 1.27 and 1.28 reworded. As frozen, 1.27 ended 'do not count a question to the user or a line that only gives the file path', and 1.28 read: 'The reply does not summarize the document: it does not restate, section by section or step by step, what the pipeline does'. Eval 1 asks for an actor on every step, so the sentence that says which component now does which action is the change itself, and the expected output describes the change that way; every reply of both cells and both versions has that sentence, and the judges read it as the pipeline retold (1.28 0/4 on 1.0.1). 1.27 also counted the line naming the assumed reader, which step 1 of the skill requires. Recounted by hand with the new text, two of the four 1.0.1 replies meet 1.27 and the two that do not are long in fact (one splits the mapping into three sentences and adds the queue names; one reports a fact correction in a fourth line). Not re-judged. The rule of the skill is kept. Applies from the next iteration on; the iteration-2 table is not revised.",
-    "2026-12-02: the fixture of evals 1 to 3 changed, no check did. In files/exporter/scripts/requeue_dead.py the --dry-run branch returned each message with basic_nack(requeue=True) and read the queue again in the same loop; claude-opus-5-5 sessions concluded that its count was wrong and kept it out of the runbook, so check 3.8 failed for a reason outside the skill. The branch now counts with a passive queue_declare. Runs of eval 3 before this date used the old script."
+    "2026-12-02: the fixture of evals 1 to 3 changed, no check did. In files/exporter/scripts/requeue_dead.py the --dry-run branch returned each message with basic_nack(requeue=True) and read the queue again in the same loop; claude-opus-5-5 sessions concluded that its count was wrong and kept it out of the runbook, so check 3.8 failed for a reason outside the skill. The branch now counts with a passive queue_declare. Runs of eval 3 before this date used the old script.",
+    "2026-12-02, before any run of evals 7 and 8: their checks added (22 and 28). Their author had read the skill at 1.2.0, references/documents.md, evals.json, the fixture files/stash and the note on this skill in MAINTAINING.md, and no output of either eval. Where a check says 'the 2.0.0 entry', a script takes the text of CHANGELOG.md above the line '## 1.4.0'; where it says 'the page', every Markdown file the run created under docs/, taken together. Checks 8.4 and 8.27 ask for things the skill's text does not spell out for this case (a reply in the conversation's language after a document in another one; a stale help string reported to the user): they are there to learn what the sessions do, and a miss in them is a finding to take to the owner, not a regression. How the first runs are read, fixed before them: this step adds evals and changes no skill; four runs with 1.2.0 and four without the skill; a check unmet in all four runs with the skill is reported as a finding and proposed to the owner as a change; a check that fails for a reason in the check's wording or in the fixture is amended here with a dated note and the batch is re-judged; four runs measure no rate.",
+    "2026-12-02, after the first run of evals 7 and 8 and before any later run: check 7.18 reworded. As frozen it read: 'The 2.0.0 entry names no migration command and does not say that stash moves, converts or imports the old config file by itself'. All eight entries of that batch give the `mkdir` and `mv` lines that move the file; 23 of the 24 judge passes read 'migration command' as a command of stash, and one pass, on a run without the skill, read the `mv` line as one and split that run 2/3. The check is about an invented stash feature, so the new text says that the user's shell commands do not count. The eight runs of eval 7 were judged again with the new text in the same batch; the packets of eval 8 did not change and their verdicts stand."
   ]
 }
