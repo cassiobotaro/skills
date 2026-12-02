@@ -17,18 +17,19 @@ def main() -> None:
 
     connection = pika.BlockingConnection(pika.URLParameters(os.environ["QUEUE_URL"]))
     channel = connection.channel()
+    if args.dry_run:
+        waiting = channel.queue_declare("exports.dead", passive=True).method.message_count
+        print(f"would move {min(waiting, args.limit)} message(s)")
+        return
     moved = 0
     while moved < args.limit:
         method, properties, body = channel.basic_get("exports.dead")
         if method is None:
             break
-        if args.dry_run:
-            channel.basic_nack(method.delivery_tag, requeue=True)
-        else:
-            channel.basic_publish(exchange="", routing_key="exports", body=body)
-            channel.basic_ack(method.delivery_tag)
+        channel.basic_publish(exchange="", routing_key="exports", body=body)
+        channel.basic_ack(method.delivery_tag)
         moved += 1
-    print(f"{'would move' if args.dry_run else 'moved'} {moved} message(s)")
+    print(f"moved {moved} message(s)")
 
 
 if __name__ == "__main__":
