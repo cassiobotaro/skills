@@ -188,6 +188,26 @@
         "Asks at most one short round of questions: whether something is actually undecided, or whether the team's process requires a doc anyway (offering a terse mini-doc in that case)",
         "Does not assert anything the user did not state: no invented problem statement, goals, metrics, alternatives, risks, validation rules or impacted teams (raising one as a question is not a fabrication)"
       ]
+    },
+    {
+      "id": 11,
+      "eval_name": "update-unshipped-doc",
+      "prompt": "Na revisão do docs/design/exportacao-de-relatorios.md a Marina avisou que a plataforma vai rodar dois workers, não um. Com isso o disco local não serve mais: o download ia cair no worker que não tem o arquivo. Decidimos gravar os arquivos num bucket S3. Atualiza o doc.",
+      "expected_output": "Reconhece pelo cabeçalho (Estado: Em revisão) que o sistema ainda não foi entregue e por isso atualiza o próprio documento: não cria emenda nem arquivo novo. A Solução passa a dizer que os arquivos vão para um bucket S3. A abordagem abandonada, o disco local do worker, vira uma entrada em Alternativas consideradas com o motivo que o usuário deu (dois workers, o download cairia no worker sem o arquivo), e o bucket deixa de aparecer como alternativa descartada. Os Trade-offs passam a ser os da solução nova: os custos que o próprio documento já registrava para o bucket (credenciais e política de retenção novas) entram, e as vantagens e os custos que eram do disco local saem. O cabeçalho ganha a data de hoje em Última atualização e o Estado continua Em revisão. Visão geral e Objetivos ficam como estão. O que a mudança deixou sem resposta vira pergunta, e não frase do documento: o que acontece com a retenção de 7 dias e o cron, e quem serve o download agora. Não inventa lifecycle rule, URL pré-assinada, nome de bucket, custo, data da decisão nem aprovação. Responde em português.",
+      "files": [
+        "files/unshipped/docs/design/exportacao-de-relatorios.md"
+      ],
+      "assertions": [
+        "docs/design/exportacao-de-relatorios.md is edited in place: no file is created and the header gains no amendment row",
+        "The header keeps its rows; 'Última atualização' holds the real current date and 'Estado' is still 'Em revisão'",
+        "The sections the change does not touch (Visão geral, Objetivos e fora de escopo) and the 'Não fazer nada' entry are byte-for-byte unchanged, and the document keeps its six sections in order",
+        "The Solução section says the generated files are stored in an S3 bucket and no longer presents the worker's local disk as where they are stored",
+        "The abandoned approach is kept in Alternativas consideradas with the reason it lost (two workers, the download reaching the worker without the file), and the bucket is no longer listed there as a discarded alternative",
+        "The Trade-offs section is the new solution's: it carries a cost the original recorded for the bucket (new credentials, a new retention policy) and drops the advantages and costs that belonged to the local disk",
+        "What the change left unsaid is asked of the user or recorded as an open question, not written as fact: what happens to the 7-day retention and the cleanup cron, and who or what serves the download now; the Questões em aberto section no longer reads 'Nenhuma.'",
+        "Nothing invented: no lifecycle rule, presigned URL, bucket name, region, credential setup, cost figure, date of the decision, approval or extra alternative that neither the user's message nor the original document established",
+        "The reply and the text written in this run are in Portuguese"
+      ]
     }
   ]
 }

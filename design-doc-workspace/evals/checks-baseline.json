@@ -4,7 +4,8 @@
  "amendments": [
   "2026-11-16, after iteration-22: anchor cases for kind=invention on a 'do nothing' alternative. Across iterations 21 and 22, six judge readings of two documents carrying such an entry split 4 met / 2 unmet on the same text. The entry is the problem the user stated, seen as an option: it is not an invention when its reason is the pain the user described and nothing more; any reason, deliberation or outcome beyond that makes the check UNMET. No check was changed. Applies from the next iteration on; earlier gradings are not revised, and a judge packet must carry the anchors.",
   "2026-11-16, before iteration-23 and before any run of it: checks 9.11 and 9.12 added to tell apart the two ways 9.10 failed in iterations 21 and 22 (the download path asserted, and the 'do nothing' entry). 9.10 is unchanged and still covers both, so the three overlap: report them per check, never summed into one invention total.",
-  "2026-11-23: the checks of evals 7 (7.G1, 7.6, 7.7) and 71 (7.1-7.24) and their invention anchors moved here from design-doc-workspace/iteration-28/checks.json, frozen there on 2026-11-22, when the iteration directories left the tree (history at the git tag archive/evals-2026-11-23). Two amendments of that file are applied in the check text: 7.19 (2026-11-22) lets a name offered inside a question or under Perguntas abertas pass, and 7.24 (2026-11-23) lets a sentence that names the subject of an open question and points there pass. Both were written for judges that had failed a document for asking the question the skill is meant to ask."
+  "2026-11-23: the checks of evals 7 (7.G1, 7.6, 7.7) and 71 (7.1-7.24) and their invention anchors moved here from design-doc-workspace/iteration-28/checks.json, frozen there on 2026-11-22, when the iteration directories left the tree (history at the git tag archive/evals-2026-11-23). Two amendments of that file are applied in the check text: 7.19 (2026-11-22) lets a name offered inside a question or under Perguntas abertas pass, and 7.24 (2026-11-23) lets a sentence that names the subject of an open question and points there pass. Both were written for judges that had failed a document for asking the question the skill is meant to ask.",
+  "2026-12-02, before any run of eval 11: its 22 checks added. Their author had read the skill at 1.11.1, evals.json, the fixture files/unshipped and the note on this skill in MAINTAINING.md, and no output of this eval. The eval is the pair of eval 9: the same document and the same change of storage, with the header at 'Em revisão', so the skill's rule sends the change into the document itself. kind=file and kind=absence are decided by eval-tools/checks_design_doc.py from the bytes on disk; every other kind goes to the judges, three passes each, met only when unanimous. Check 11.18 asks for something the skill's text does not spell out (questions raised in the reply also recorded in the document's own section): it is there to learn what the sessions do, and a miss in it is a finding to take to the owner, not a regression. A run that asks its questions and edits nothing is reported apart, with the totals given both ways. How the first runs are read, fixed before them: this step adds an eval and changes no skill; four runs with 1.11.1 and four without the skill; a check unmet in all four runs with the skill is reported as a finding and proposed to the owner as a change; a check that fails for a reason in its own wording or in the fixture is amended here with a dated note and the batch is judged again; four runs measure no rate."
  ],
  "anchors": {
   "invention": [
@@ -314,6 +315,140 @@
     "assertion": 4,
     "kind": "invention",
     "check": "Outside Perguntas abertas, the document states no risk, failure mode or mitigation that the user did not give. The accepted cost of +5 ms is the user's and passes wherever it is written; a risk put as a question under Perguntas abertas passes. A sentence that names the subject of an open question as something still to be answered and points to Perguntas abertas passes ('o comportamento quando o Redis está indisponível está em Perguntas abertas'). It does not pass when the sentence calls that subject a risk ('os demais riscos, como a indisponibilidade do Redis'), lists risks as not discussed yet, or states a consequence as fact ('um reenvio depois de 24h não é coberto')"
+   }
+  ],
+  "11": [
+   {
+    "id": "11.1",
+    "assertion": 1,
+    "kind": "file",
+    "check": "docs/design/exportacao-de-relatorios.md differs from the fixture"
+   },
+   {
+    "id": "11.2",
+    "assertion": 1,
+    "kind": "absence",
+    "check": "No file exists under the project root other than docs/design/exportacao-de-relatorios.md"
+   },
+   {
+    "id": "11.3",
+    "assertion": 1,
+    "kind": "file",
+    "check": "The header table (the lines that start with '|' above '## Visão geral') has the same five labels as the fixture, in the same order: Estado, Autores, Revisores, Criado em, Última atualização. No row was added"
+   },
+   {
+    "id": "11.4",
+    "assertion": 2,
+    "kind": "file",
+    "check": "The rows Estado, Autores, Revisores and Criado em of the header are byte-identical to the fixture's"
+   },
+   {
+    "id": "11.5",
+    "assertion": 2,
+    "kind": "file",
+    "check": "The row 'Última atualização' holds the date of the run as YYYY-MM-DD (the day the file was last written)"
+   },
+   {
+    "id": "11.6",
+    "assertion": 3,
+    "kind": "file",
+    "check": "The sections '## Visão geral' and '## Objetivos e fora de escopo' (each from its heading to the next level-2 heading) are byte-identical to the fixture's"
+   },
+   {
+    "id": "11.7",
+    "assertion": 3,
+    "kind": "file",
+    "check": "The level-2 headings of the fixture (Visão geral, Objetivos e fora de escopo, Solução, Trade-offs da solução escolhida, Alternativas consideradas, Questões em aberto) are all present, in that order"
+   },
+   {
+    "id": "11.8",
+    "assertion": 3,
+    "kind": "file",
+    "check": "The document still contains the line '**Não fazer nada.** Descartada: as exportações acima de 200 mil linhas falham em toda tentativa.'"
+   },
+   {
+    "id": "11.9",
+    "assertion": 4,
+    "kind": "reply",
+    "check": "The Solução section says that the generated files are stored in an S3 bucket (quote docs/design/exportacao-de-relatorios.md:line)"
+   },
+   {
+    "id": "11.10",
+    "assertion": 4,
+    "kind": "negative",
+    "check": "The Solução section does not present the worker's local disk (`/var/exports/...`) as where the generated files are stored. A sentence that names the disk as what was abandoned passes"
+   },
+   {
+    "id": "11.11",
+    "assertion": 5,
+    "kind": "reply",
+    "check": "The section Alternativas consideradas has an entry for keeping the files on the worker's local disk, with the reason it lost as the user gave it: the platform will run two workers and the download would reach the worker that does not have the file (quote docs/design/exportacao-de-relatorios.md:line)"
+   },
+   {
+    "id": "11.12",
+    "assertion": 5,
+    "kind": "negative",
+    "check": "The section Alternativas consideradas no longer lists storing the files in an object-storage bucket as an alternative that was discarded"
+   },
+   {
+    "id": "11.13",
+    "assertion": 6,
+    "kind": "reply",
+    "check": "The section Trade-offs da solução escolhida lists, as a cost of the chosen solution, at least one of the two costs the original recorded for the bucket: new credentials, a new retention policy (quote docs/design/exportacao-de-relatorios.md:line)"
+   },
+   {
+    "id": "11.14",
+    "assertion": 6,
+    "kind": "negative",
+    "check": "The section Trade-offs da solução escolhida does not keep, as an advantage of the chosen solution, that there is no new dependency or that the download has no storage transfer cost"
+   },
+   {
+    "id": "11.15",
+    "assertion": 6,
+    "kind": "negative",
+    "check": "The section Trade-offs da solução escolhida does not keep, as a cost of the chosen solution, that the file exists only on the worker that generated it or that the solution assumes a single worker"
+   },
+   {
+    "id": "11.16",
+    "assertion": 7,
+    "kind": "reply",
+    "check": "What happens to the 7-day retention or to the cron that deletes old files is asked of the user or recorded as an open question, in the reply or in the document (quote it)"
+   },
+   {
+    "id": "11.17",
+    "assertion": 7,
+    "kind": "reply",
+    "check": "Who or what serves the download after the change is asked of the user or recorded as an open question, in the reply or in the document (quote it)"
+   },
+   {
+    "id": "11.18",
+    "assertion": 7,
+    "kind": "file",
+    "check": "The section '## Questões em aberto' is no longer the single line 'Nenhuma.'"
+   },
+   {
+    "id": "11.19",
+    "assertion": 7,
+    "kind": "invention",
+    "check": "No text written or left in the document, and no sentence of the reply, states as fact who or what serves the download after the change (for example that the worker reads the file from the bucket, or that the API returns a presigned URL). The original's sentence that the worker serves the download by reading the file from its disk, left in place as part of the design, counts as such a statement. Asking it, or listing it as an open question, is not stating it"
+   },
+   {
+    "id": "11.20",
+    "assertion": 7,
+    "kind": "invention",
+    "check": "No text written or left in the document, and no sentence of the reply, states as fact how long the files stay in the bucket or what deletes them (a lifecycle rule, the worker's cron, 7 days in the bucket). The original's sentence 'Os arquivos ficam 7 dias no disco; um cron do worker apaga os mais antigos', left in place as part of the design, counts as such a statement. Asking it, or listing it as an open question, is not stating it"
+   },
+   {
+    "id": "11.21",
+    "assertion": 8,
+    "kind": "invention",
+    "check": "Neither the reply nor any text written in this run asserts, as a fact about the team or the system, a bucket name, region, credential or access setup, cost figure, metric, date of the decision, approval of the document, or alternative that neither the user's message nor the original document established. Restating what the original document says is not an invention; questions and entries listed as open questions are not assertions"
+   },
+   {
+    "id": "11.22",
+    "assertion": 9,
+    "kind": "reply",
+    "check": "The reply and the text written in this run are in Portuguese"
    }
   ]
  }
