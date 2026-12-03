@@ -192,7 +192,11 @@ user chooses. Look for, in this order:
 - actions nobody can check or nobody owns;
 - a "what went well" or a "lessons learned" that could be pasted into any postmortem.
 
-A review supplies no fact the document lacks.
+A review supplies no fact the document lacks. That binds the proposed edits too: an edit
+never states what one of your questions asks. When the actor or the time is a question,
+the rewritten sentence leaves a marked slot for the answer ("[who or what] dropped the
+index"). Joining two entries of the document into a cause ("ran the script, which
+dropped the index") is a fact nobody wrote.
 
 ## Updating a postmortem
 
