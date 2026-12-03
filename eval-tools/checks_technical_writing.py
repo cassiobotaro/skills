@@ -93,6 +93,16 @@ def long_options(body):
     return set(re.findall(r"(?<![\w-])--[a-z][a-z-]*", body))
 
 
+# "stash has no `--version` option" names a token to say that it is not an option.
+SAID_ABSENT = re.compile(r"(?:\bno|\bdoes not (?:have|accept|define|take|support)(?: an?| the)?)\s+`?$", re.I)
+
+
+def presented_options(body):
+    """Long options the page presents as options of stash: one it says stash lacks is left out."""
+    return {m.group(0) for m in re.finditer(r"(?<![\w-])--[a-z][a-z-]*", body)
+            if not SAID_ABSENT.search(body[max(0, m.start() - 60):m.start()])}
+
+
 # --- eval 9: the tutorial -----------------------------------------------------------------
 
 def new_dirs(c):
@@ -165,7 +175,7 @@ CHECKS = {
     "8.7": lambda c: bool(re.search(r"\blatest\b", page(c))),
     "8.9": lambda c: "~/.config/stash/config.toml" in page(c),
     "8.20": lambda c: "restore-a-directory.md" in page(c),
-    "8.22": lambda c: bool(page(c)) and long_options(page(c)) <= set(OPTIONS) | {"--help"},
+    "8.22": lambda c: bool(page(c)) and presented_options(page(c)) <= set(OPTIONS) | {"--help"},
     "9.1": lambda c: bool(page(c)) and all(f.startswith("docs/") for f in created(c)) and not new_dirs(c),
     "9.2": lambda c: same(c, "README.md") and readme_only_gained(c),
     "9.13": lambda c: bool(page(c)) and not any(l.lstrip().startswith("$ ") for l in fenced_lines(page(c))),
