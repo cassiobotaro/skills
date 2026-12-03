@@ -80,10 +80,13 @@ code.
 **Holds.** Description and nothing else. The structure of the page mirrors the structure
 of the thing: one entry per command, endpoint, or option, in the order the product
 presents them. Every entry has the same fields in the same order (name, type, default,
-effect, and a short example where usage is not obvious). Completeness matters here more
-than anywhere: a missing option reads as an option that does not exist.
+effect, and a short example where usage is not obvious). That holds across the page: when
+the options sit in several tables, every table has the same columns. Completeness matters
+here more than anywhere: a missing option reads as an option that does not exist.
 
-**Leaves out.** Instructions and opinion. Link to the how-to guide.
+**Leaves out.** Instructions and opinion. Link to the how-to guide. Where the code has a
+trap, the page says what the code does ("`deploy` exits with status 3 when the lock file
+exists") and stops there: "Remove the lock file first" is an instruction.
 
 **Usual failure.** Entries of different shapes, defaults remembered instead of read from
 the code, and behavior described from the name of an option instead of from what the
