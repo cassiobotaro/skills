@@ -202,8 +202,12 @@ machine — the diagram is never sent to a remote service, so internal endpoints
 and partner names are safe to validate. Use what the session already has, in this order,
 and never install a package or a browser just to validate.
 
-Write the diagram to `d.mmd` in a temp directory of its own (call it `$DIR` below — the
-container mounts that directory), then:
+Write the diagram to `d.mmd` in a directory of its own (call it `$DIR` below — the
+container mounts that directory). Make it a new directory under the working directory,
+such as `.mermaid-check/`, create the file with your file-writing tool and not with a
+shell redirect, and delete the directory once you have read the result. A host that keeps
+the session inside the project refuses `mktemp -d` and a write under `/tmp`, or stops to
+ask the user for each. Then:
 
 1. **Docker.** When `docker` is on `PATH` and the daemon answers (`docker info` exits 0),
    run the official mermaid-cli image, pulled on first use like any image:
@@ -219,8 +223,9 @@ container mounts that directory), then:
    `id -g` and the absolute path of the directory, and no `$` anywhere in it (the exit
    code comes back with the result). A host that checks each command against what the
    user allowed cannot check one that holds a substitution or a variable, so it refuses
-   the call or stops to ask the user. The command you hand to the user keeps the
-   block's form. With Podman:
+   the call or stops to ask the user. That goes for the probe too: run `docker info`
+   alone and read its exit code from the result, never with `echo $?`. The command you
+   hand to the user keeps the block's form. With Podman:
    `podman run --userns keep-id --user "$UID" --rm -v "$DIR":/data:z ghcr.io/mermaid-js/mermaid-cli/mermaid-cli -i d.mmd -o d.svg`
    (the same image on GitHub's registry).
    - On a parse error, fix the diagram and re-run until it exits clean.
