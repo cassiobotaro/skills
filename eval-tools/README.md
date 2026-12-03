@@ -126,6 +126,12 @@ They cost real runs; each one produced a healthy-looking wrong number.
   allows on top of the script's own list (docker, python3 and npx on 2026-11-30). A check list
   frozen on "no session can run Docker" had to be amended after the runs. Read the
   `permission_denials` and the tool calls in `timing.json` before stating what a session could do.
+- **The brief of `run_evals.py` is in English, whatever the language of the request.** A check on
+  the language of the reply measures the brief too: with `adr` 1.7.0, 3 of 6 replies to a
+  Portuguese request about an English log were not in Portuguese under the brief, against 1 of
+  12 in `probe_in_project.py`, which sends the request and nothing else. Measure the language
+  of a reply with the probe; its canaries carry an English "Use the <skill> skill." and are
+  not counted.
 - **A packet travels as one argument of `claude -p`.** A binary file (a `.pyc`) failed the
   judge call with "embedded null byte", and a rendered SVG a session left behind failed it
   with "Argument list too long", on every retry. `judge.py` now names such a file in the
