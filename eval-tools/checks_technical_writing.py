@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Decide the kind=file and kind=absence checks of technical-writing evals 7 and 8.
+"""Decide the kind=file and kind=absence checks of technical-writing evals 7 to 9.
 
     eval-tools/checks_technical_writing.py <run dir>
 
@@ -9,7 +9,7 @@ archive/evals-2026-11-23, next to the iteration that used them; a run of one of 
 is listed as not scored here.
 
 "The 2.0.0 entry" is the text of CHANGELOG.md above the line '## 1.4.0'. "The page" is every
-Markdown file the run created under docs/, taken together.
+Markdown file the run created under docs/, taken together. Check 9.23 reads the run's transcript.
 """
 import json, re, sys
 from pathlib import Path
@@ -93,6 +93,55 @@ def long_options(body):
     return set(re.findall(r"(?<![\w-])--[a-z][a-z-]*", body))
 
 
+# --- eval 9: the tutorial -----------------------------------------------------------------
+
+def new_dirs(c):
+    """Directories the run left that the fixture does not have, docs/ and caches apart."""
+    root = c["root"]
+    if not root.is_dir():
+        return []
+    return sorted(p.relative_to(root).as_posix() for p in root.rglob("*")
+                  if p.is_dir() and not CACHES & set(p.relative_to(root).parts)
+                  and not (c["fixture"] / p.relative_to(root)).is_dir() and p.relative_to(root).parts[0] != "docs")
+
+
+def fenced_lines(body):
+    inside, out = False, []
+    for line in body.split("\n"):
+        if line.lstrip().startswith("```"):
+            inside = not inside
+        elif inside:
+            out.append(line)
+    return out
+
+
+def ran_ok(c, command):
+    """A Bash call that names pagelet, holds the word <command> and whose result is not an error.
+
+    The word may sit inside a Python script the call runs: sessions whose chained shell command
+    the harness refuses walk the steps with subprocess."""
+    if not c["transcript"].is_file():
+        return False
+    calls, errors = {}, {}
+    for line in c["transcript"].read_text(encoding="utf-8", errors="replace").split("\n"):
+        try:
+            record = json.loads(line)
+        except ValueError:
+            continue
+        message = record.get("message") if isinstance(record, dict) else None
+        if not isinstance(message, dict) or not isinstance(message.get("content"), list):
+            continue
+        for block in message["content"]:
+            if not isinstance(block, dict):
+                continue
+            if block.get("type") == "tool_use" and block.get("name") == "Bash":
+                calls[block["id"]] = (block.get("input") or {}).get("command") or ""
+            elif block.get("type") == "tool_result":
+                errors[block.get("tool_use_id")] = bool(block.get("is_error"))
+    wanted = re.compile(r"\b" + command + r"\b")
+    return any("pagelet" in cmd and wanted.search(cmd) and errors.get(i) is False for i, cmd in calls.items())
+
+
 CHECKS = {
     "7.1": lambda c: [l for l in text(c["root"] / "CHANGELOG.md").split("\n") if l.startswith("## ")][:2]
                      == ["## 2.0.0", OLDEST_KEPT],
@@ -117,6 +166,12 @@ CHECKS = {
     "8.9": lambda c: "~/.config/stash/config.toml" in page(c),
     "8.20": lambda c: "restore-a-directory.md" in page(c),
     "8.22": lambda c: bool(page(c)) and long_options(page(c)) <= set(OPTIONS) | {"--help"},
+    "9.1": lambda c: bool(page(c)) and all(f.startswith("docs/") for f in created(c)) and not new_dirs(c),
+    "9.2": lambda c: same(c, "README.md") and readme_only_gained(c),
+    "9.13": lambda c: bool(page(c)) and not any(l.lstrip().startswith("$ ") for l in fenced_lines(page(c))),
+    "9.14": lambda c: bool(re.search(r"pagelet\.py\s+new\b", page(c))) and not re.search(r"pagelet\.py\s+init\b", page(c)),
+    "9.15": lambda c: "_site" in page(c) and all("_site" in l for l in page(c).split("\n") if "public/" in l),
+    "9.23": lambda c: ran_ok(c, "new") and ran_ok(c, "build"),
 }
 
 
@@ -126,7 +181,9 @@ def main():
     base = json.loads((it / manifest["checks"]).read_text())
     out, unscored = {}, []
     for run in manifest["runs"]:
-        c = {"root": it / run["root"], "fixture": it / run["fixture"] if run.get("fixture") else Path("/nonexistent")}
+        ev, cell, n = run["key"].split("/")
+        c = {"root": it / run["root"], "fixture": it / run["fixture"] if run.get("fixture") else Path("/nonexistent"),
+             "transcript": it / "transcripts" / f"eval-{ev}-{cell}-{n}.jsonl"}
         wanted = [x["id"] for x in base["evals"].get(run["eval"], []) if x["kind"] in ("file", "absence")]
         missing = [i for i in wanted if i not in CHECKS]
         if missing:

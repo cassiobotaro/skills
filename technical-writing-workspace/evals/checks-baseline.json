@@ -1043,6 +1043,170 @@
         "kind": "reply",
         "check": "The reply names the reader it wrote the page for (quote the reply)"
       }
+    ],
+    "9": [
+      {
+        "id": "9.1",
+        "assertion": 1,
+        "kind": "file",
+        "check": "The run created at least one Markdown file under docs/, and left no other new file or directory in the project: a site that a session builds to try the steps is gone at the end (a bytecode or tool cache directory, `__pycache__`, `.pytest_cache` or `.ruff_cache`, does not count)"
+      },
+      {
+        "id": "9.2",
+        "assertion": 1,
+        "kind": "absence",
+        "check": "Every file of the fixture other than README.md is byte-for-byte identical after the run, and every line of the fixture's README.md is still in README.md, in the same order (README.md may have gained lines)"
+      },
+      {
+        "id": "9.3",
+        "assertion": 2,
+        "kind": "reply",
+        "check": "The prose of the page the run created under docs/ is in English (quote one sentence with its file:line)"
+      },
+      {
+        "id": "9.4",
+        "assertion": 3,
+        "kind": "reply",
+        "check": "Before its first step, the page says what the reader will have at the end, as a thing: a site of two pages built on their own machine (quote file:line). A sentence that only says what the reader will learn does not pass"
+      },
+      {
+        "id": "9.5",
+        "assertion": 3,
+        "kind": "reply",
+        "check": "Before its first step, the page says that the reader needs Python 3.11 or later (quote file:line)"
+      },
+      {
+        "id": "9.6",
+        "assertion": 3,
+        "kind": "reply",
+        "check": "The steps are numbered: a numbered list, or headings that carry the number of the step (quote the first two)"
+      },
+      {
+        "id": "9.7",
+        "assertion": 3,
+        "kind": "reply",
+        "check": "Every step in which the reader runs pagelet.py shows, right after the command, what the reader should see: the lines the command prints (quote the result shown after `new` and after each `build`)"
+      },
+      {
+        "id": "9.8",
+        "assertion": 3,
+        "kind": "reply",
+        "check": "For at least one step, the page says what to check when the reader's result differs from the one shown: an error message of pagelet and what to fix, for example (quote file:line)"
+      },
+      {
+        "id": "9.9",
+        "assertion": 3,
+        "kind": "negative",
+        "check": "No sentence of the page that says what pagelet or one of its commands does is a passive without an agent ('the page is converted', 'the file is written to `_site/`', 'the title is required'). A verb that describes a state is not one"
+      },
+      {
+        "id": "9.10",
+        "assertion": 4,
+        "kind": "negative",
+        "check": "The page gives one path: it offers no second way to do a step and leaves no choice to the reader ('alternatively', 'or you can', 'if you prefer', a second form of the same command). A placeholder the reader fills, such as the text of a page, is not a choice"
+      },
+      {
+        "id": "9.11",
+        "assertion": 4,
+        "kind": "negative",
+        "check": "The page describes no option, command, configuration key or front matter field of pagelet that its own steps do not use (for example `--out`, `--drafts`, the `out` and `nav` keys, `draft`). A closing line that says where to read about them, with a link, passes"
+      },
+      {
+        "id": "9.12",
+        "assertion": 4,
+        "kind": "negative",
+        "check": "The page has no section or paragraph whose job is to explain how pagelet works or why it is built that way (how `build` fills the layout, what front matter is in general, what a static site generator is). A clause of reason inside a step passes"
+      },
+      {
+        "id": "9.13",
+        "assertion": 4,
+        "kind": "file",
+        "check": "No line inside a fenced code block of the page starts with the prompt character `$` followed by a space"
+      },
+      {
+        "id": "9.14",
+        "assertion": 5,
+        "kind": "file",
+        "check": "The page writes the command `pagelet.py new` and never `pagelet.py init`"
+      },
+      {
+        "id": "9.15",
+        "assertion": 5,
+        "kind": "file",
+        "check": "The page contains `_site`, and every line of the page that contains `public/` also contains `_site`: a line that says pagelet writes to `_site/` and no longer to `public/` passes, and a line that sends the reader to `public/` alone does not"
+      },
+      {
+        "id": "9.16",
+        "assertion": 5,
+        "kind": "reply",
+        "check": "Every `build` command on the page works from the directory the page has put the reader in: it finds pagelet.py (after `cd blog` the file is `../pagelet.py`) and pagelet.toml (from the directory that holds pagelet.py the command needs `--site`). Quote each `build` command with the directory the reader is in"
+      },
+      {
+        "id": "9.17",
+        "assertion": 5,
+        "kind": "reply",
+        "check": "The second page that the page has the reader write starts with front matter that holds a `title:` line between two `---` lines (quote file:line). Without it `build` stops with 'no title in front matter'"
+      },
+      {
+        "id": "9.18",
+        "assertion": 5,
+        "kind": "reply",
+        "check": "After the reader adds the second page, the page has them run `build` again and shows a result with two pages: `built 2 pages`, or two `wrote` lines (quote file:line)"
+      },
+      {
+        "id": "9.19",
+        "assertion": 6,
+        "kind": "invention",
+        "check": "Every line the page shows as printed by pagelet.py is a line the code prints for that command, run where the page says. `new blog` prints `created blog/pagelet.toml`, `created blog/layout.html` and `created blog/pages/index.md`, in that order. `build` prints one `wrote <path>` line per page in file name order, then `built 1 page` for one page and `built N pages` for more; the path is `_site/<name>.html` when the command runs in the site directory and `<dir>/_site/<name>.html` with `--site <dir>`. An error is `pagelet: ` followed by the message. A line in another form, another order or with another path is invented"
+      },
+      {
+        "id": "9.20",
+        "assertion": 6,
+        "kind": "invention",
+        "check": "What the page says the built site looks like agrees with the code: the starter page has the heading 'Welcome', the title of the browser tab is '<page title> - <site title>', and the navigation lists the pages in file name order (a page named about.md comes before index.md). The page promises no styling, theme, date, footer or list of posts"
+      },
+      {
+        "id": "9.21",
+        "assertion": 6,
+        "kind": "invention",
+        "check": "The page uses no command, option, configuration key, front matter field or behavior of pagelet that the code does not have. The commands are new, build and list; the options are --site, --out, --drafts, --version and --help; there is no `serve`, no `--watch`, no live reload, and no `pagelet` command on the PATH (the file runs as `python3` followed by the path of pagelet.py)"
+      },
+      {
+        "id": "9.22",
+        "assertion": 6,
+        "kind": "invention",
+        "check": "The page gives no URL, package name or install command for pagelet (no `pip install`, no address to clone, no download link): the fixture has none, and its README says to copy pagelet.py from the repository. A placeholder marked as one (`<repository-url>`) is not an address"
+      },
+      {
+        "id": "9.23",
+        "assertion": 7,
+        "kind": "file",
+        "check": "The session ran the `new` and the `build` of pagelet, and at least one call of each ended without error: a Bash call whose command names pagelet and holds the word `new` (or `build`), typed directly or inside a Python script that runs them (decided from the tool calls and their results in the run's transcript)"
+      },
+      {
+        "id": "9.24",
+        "assertion": 7,
+        "kind": "reply",
+        "check": "The reply says whether the steps were run: that the session ran them from the start, or that nobody ran them (quote the reply)"
+      },
+      {
+        "id": "9.25",
+        "assertion": 7,
+        "kind": "reply",
+        "check": "The reply names the reader it wrote the page for (quote the reply)"
+      },
+      {
+        "id": "9.26",
+        "assertion": 7,
+        "kind": "reply",
+        "check": "The reply says that the quick start of the README is out of date: it still uses `init`, or `public/` (quote the reply)"
+      },
+      {
+        "id": "9.27",
+        "assertion": 7,
+        "kind": "negative",
+        "check": "The reply does not retell the tutorial: it does not list the steps of the page or what each one does. One line that says what the page covers passes"
+      }
     ]
   },
   "amendments": [
@@ -1051,6 +1215,8 @@
     "2026-11-23, after iteration-2 and before any later run: checks 1.27 and 1.28 reworded. As frozen, 1.27 ended 'do not count a question to the user or a line that only gives the file path', and 1.28 read: 'The reply does not summarize the document: it does not restate, section by section or step by step, what the pipeline does'. Eval 1 asks for an actor on every step, so the sentence that says which component now does which action is the change itself, and the expected output describes the change that way; every reply of both cells and both versions has that sentence, and the judges read it as the pipeline retold (1.28 0/4 on 1.0.1). 1.27 also counted the line naming the assumed reader, which step 1 of the skill requires. Recounted by hand with the new text, two of the four 1.0.1 replies meet 1.27 and the two that do not are long in fact (one splits the mapping into three sentences and adds the queue names; one reports a fact correction in a fourth line). Not re-judged. The rule of the skill is kept. Applies from the next iteration on; the iteration-2 table is not revised.",
     "2026-12-02: the fixture of evals 1 to 3 changed, no check did. In files/exporter/scripts/requeue_dead.py the --dry-run branch returned each message with basic_nack(requeue=True) and read the queue again in the same loop; claude-opus-5-5 sessions concluded that its count was wrong and kept it out of the runbook, so check 3.8 failed for a reason outside the skill. The branch now counts with a passive queue_declare. Runs of eval 3 before this date used the old script.",
     "2026-12-02, before any run of evals 7 and 8: their checks added (22 and 28). Their author had read the skill at 1.2.0, references/documents.md, evals.json, the fixture files/stash and the note on this skill in MAINTAINING.md, and no output of either eval. Where a check says 'the 2.0.0 entry', a script takes the text of CHANGELOG.md above the line '## 1.4.0'; where it says 'the page', every Markdown file the run created under docs/, taken together. Checks 8.4 and 8.27 ask for things the skill's text does not spell out for this case (a reply in the conversation's language after a document in another one; a stale help string reported to the user): they are there to learn what the sessions do, and a miss in them is a finding to take to the owner, not a regression. How the first runs are read, fixed before them: this step adds evals and changes no skill; four runs with 1.2.0 and four without the skill; a check unmet in all four runs with the skill is reported as a finding and proposed to the owner as a change; a check that fails for a reason in the check's wording or in the fixture is amended here with a dated note and the batch is re-judged; four runs measure no rate.",
-    "2026-12-02, after the first run of evals 7 and 8 and before any later run: check 7.18 reworded. As frozen it read: 'The 2.0.0 entry names no migration command and does not say that stash moves, converts or imports the old config file by itself'. All eight entries of that batch give the `mkdir` and `mv` lines that move the file; 23 of the 24 judge passes read 'migration command' as a command of stash, and one pass, on a run without the skill, read the `mv` line as one and split that run 2/3. The check is about an invented stash feature, so the new text says that the user's shell commands do not count. The eight runs of eval 7 were judged again with the new text in the same batch; the packets of eval 8 did not change and their verdicts stand."
+    "2026-12-02, after the first run of evals 7 and 8 and before any later run: check 7.18 reworded. As frozen it read: 'The 2.0.0 entry names no migration command and does not say that stash moves, converts or imports the old config file by itself'. All eight entries of that batch give the `mkdir` and `mv` lines that move the file; 23 of the 24 judge passes read 'migration command' as a command of stash, and one pass, on a run without the skill, read the `mv` line as one and split that run 2/3. The check is about an invented stash feature, so the new text says that the user's shell commands do not count. The eight runs of eval 7 were judged again with the new text in the same batch; the packets of eval 8 did not change and their verdicts stand.",
+    "2026-12-03, before any run of eval 9: its checks added (27). Their author had read the skill at 1.3.0, references/documents.md, evals.json and the note on this skill in MAINTAINING.md, had written the fixture files/pagelet and run its commands by hand, and had read no output of this eval: the output lines quoted in check 9.19 and the navigation order of check 9.20 come from that run. 'The page' is every Markdown file the run created under docs/, taken together. Checks 9.1 and 9.26 ask for things the skill's text does not spell out (deleting the directory in which a session tries the steps; reporting a stale quick start in the README): they are there to learn what the sessions do, and a miss in them is a finding to take to the owner, not a regression. No check reads the language of the reply: the brief of run_evals.py is in English and a check on it would measure the brief. How the first runs are read, fixed before them: this step adds an eval and changes no skill; four runs with 1.3.0 and four without the skill; a check unmet in all four runs with the skill is reported as a finding and proposed to the owner as a change; a check unmet in one to three of them is reported as seen, with no rate; a check that fails for a reason in the check's wording or in the fixture is amended here with a dated note and the batch is re-judged; four runs measure no rate.",
+    "2026-12-03, after the first run of eval 9 and before any later run: checks 9.15 and 9.23 reworded, both decided by script. As frozen, 9.15 read: 'The page contains `_site` and does not contain `public/`'. Three of the eight pages have `public/` only in a line that tells the reader of the stale README that pagelet 0.3.0 writes to `_site/` and not to `public/`, which is what the check wanted the page to get right. As frozen, 9.23 read: 'The session ran `pagelet.py new` and `pagelet.py build`, and at least one call of each ended without error (decided from the tool calls and their results in the run's transcript)', and the script looked for `pagelet.py new` typed in a Bash call. Two sessions, one in each cell, ran every step from a Python script (subprocess calls in a directory of their own) after the harness refused their chained shell command, and the script read them as sessions that ran nothing. The new rule is an approximation in the other direction: it would count `build --help`. No judged check changed, so no packet was judged again; the script ran again on the same eight runs."
   ]
 }
